@@ -12,7 +12,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock Text="Assign labels" Foreground="White" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                <Button Grid.Column="1" Content="&#xE710;" ToolTip="Create new label" Click="AddLabel_Click" Style="{StaticResource IconBtnStyle}"/>
+                <Button Grid.Column="1" Content="&#xE710;" ToolTip="Create label" AutomationProperties.Name="Create label" Click="AddLabel_Click" Style="{StaticResource IconBtnStyle}"/>
             </Grid>
             <TextBlock x:Name="EmptyHint" Text="No labels yet. Click + to create one." Foreground="{StaticResource MutedBrush}"
                        FontSize="11" TextWrapping="Wrap" Margin="0,4,0,10" Visibility="Collapsed"/>

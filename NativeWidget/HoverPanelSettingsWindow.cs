@@ -20,7 +20,18 @@ internal sealed class HoverPanelSettingsWindow : Window, IDisposable
         Resources.MergedDictionaries.Add(resources);
         var body = new StackPanel();
         var header = new DockPanel { Margin = new Thickness(0,0,0,8), Background = Brushes.Transparent };
-        var close = new Button { Content = "\u00D7", Padding = new Thickness(7,1,7,1), Style = (Style)owner.FindResource("SecondaryBtnStyle") };
+        var close = new Button
+        {
+            Content = "\uE711",
+            FontFamily = new FontFamily("Segoe MDL2 Assets"),
+            FontSize = 10,
+            Width = 24,
+            Height = 24,
+            Padding = new Thickness(0),
+            ToolTip = "Close",
+            Style = (Style)owner.FindResource("SecondaryBtnStyle")
+        };
+        System.Windows.Automation.AutomationProperties.SetName(close, "Close");
         DockPanel.SetDock(close, Dock.Right); header.Children.Add(close); close.Click += (_, _) => Hide();
         _title = new TextBlock { FontSize = 12, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
         header.Children.Add(_title); header.MouseLeftButtonDown += (_, e) => { if (e.ChangedButton == MouseButton.Left && e.OriginalSource is not Button) DragMove(); };

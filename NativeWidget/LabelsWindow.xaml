@@ -26,21 +26,21 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="&#xE8EC;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="White" Margin="0,0,8,0"/>
                     <TextBlock Text="Labels" Foreground="White" FontSize="13" FontWeight="SemiBold"/>
-                    <TextBlock x:Name="CountText" Foreground="{StaticResource MutedBrush}" FontSize="10.5" Margin="8,1,0,0"/>
+                    <TextBlock x:Name="CountText" Foreground="{StaticResource MutedBrush}" FontSize="10.5" Typography.NumeralAlignment="Tabular" Margin="8,1,0,0"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <Button Content="&#xE710;" ToolTip="Create label" Click="AddLabel_Click" Style="{StaticResource IconBtnStyle}"/>
+                    <Button Content="&#xE710;" ToolTip="Create label" AutomationProperties.Name="Create label" Click="AddLabel_Click" Style="{StaticResource IconBtnStyle}"/>
                     <local:WidgetHeaderControls x:Name="HeaderControls"/>
                 </StackPanel>
             </Grid>
 
             <Border Grid.Row="1" Background="{StaticResource ChipBg}" CornerRadius="10" Padding="10,7" Margin="0,0,0,8">
-                <TextBlock Text="Create labels here, then use the label icon in Notes, Tasks, or Calendar to tag an item."
+                <TextBlock Text="Create labels here, then tag items in Notes, Tasks, or Calendar."
                            Foreground="{StaticResource MutedBrush}" FontSize="10.5" TextWrapping="Wrap"/>
             </Border>
 
             <Grid Grid.Row="2">
-                <TextBlock x:Name="EmptyHint" Text="No labels yet. Tap + to create one." Foreground="{StaticResource MutedBrush}"
+                <TextBlock x:Name="EmptyHint" Text="No labels yet. Click + to create one." Foreground="{StaticResource MutedBrush}"
                            FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
                 <ListBox x:Name="LabelsList" Background="Transparent" BorderThickness="0"
                          ScrollViewer.CanContentScroll="False" ScrollViewer.HorizontalScrollBarVisibility="Disabled"

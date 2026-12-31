@@ -60,7 +60,7 @@ public partial class TimersWindow : Window
         DurationMode.Visibility = _deadlineMode ? Visibility.Collapsed : Visibility.Visible;
         DeadlineMode.Visibility = _deadlineMode ? Visibility.Visible : Visibility.Collapsed;
         ModeBtn.Content = _deadlineMode ? "\uE916" : "\uE787";
-        ModeBtn.ToolTip = _deadlineMode ? "Switch to duration input" : "Switch to a specific date/time";
+        ModeBtn.ToolTip = _deadlineMode ? "Switch to duration input" : "Switch to exact date and time";
         if (_deadlineMode) DeadlineDate.SelectedDate ??= DateTime.Today;
     }
 
@@ -189,6 +189,7 @@ public partial class TimersWindow : Window
                 FontFamily = new FontFamily("Consolas"),
                 Margin = new Thickness(0, 4, 0, 0),
             };
+            System.Windows.Documents.Typography.SetNumeralAlignment(countdown, FontNumeralAlignment.Tabular);
             var deadline = new TextBlock
             {
                 Text = timer.EndsAt.ToString("HH:mm · dd/MM"),
@@ -196,6 +197,7 @@ public partial class TimersWindow : Window
                 FontSize = 10,
                 Margin = new Thickness(0, 2, 0, 0),
             };
+            System.Windows.Documents.Typography.SetNumeralAlignment(deadline, FontNumeralAlignment.Tabular);
             var progress = new ProgressBar
             {
                 Minimum = 0,
@@ -231,6 +233,7 @@ public partial class TimersWindow : Window
             FontSize = 9,
             Opacity = 0.7,
         };
+        System.Windows.Automation.AutomationProperties.SetName(btn, tooltip);
         btn.Click += (_, _) => onClick();
         return btn;
     }

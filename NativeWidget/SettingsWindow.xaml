@@ -37,99 +37,124 @@
                             <DockPanel>
                                 <TextBlock Text="Invisible hover" Foreground="White" FontSize="12" VerticalAlignment="Center"/>
                                 <ToggleButton x:Name="InvisibleHoverToggle" HorizontalAlignment="Right" Width="40" Height="22"
-                                              Margin="10,0,0,0" Click="InvisibleHover_Click" ToolTip="Invisible hover mode">
+                                              Margin="10,0,0,0" Cursor="Hand" FocusVisualStyle="{x:Null}"
+                                              Click="InvisibleHover_Click" ToolTip="Invisible hover mode"
+                                              AutomationProperties.Name="Invisible hover mode">
                                     <ToggleButton.Template>
                                         <ControlTemplate TargetType="ToggleButton">
-                                            <Border x:Name="Track" Background="#45454F" CornerRadius="11" Padding="3">
-                                                <Ellipse x:Name="Thumb" Fill="White" Width="16" Height="16" HorizontalAlignment="Left"/>
+                                            <Border x:Name="Track" Background="#36353E" BorderBrush="#484752" BorderThickness="1" CornerRadius="11" Padding="2">
+                                                <Ellipse x:Name="Thumb" Fill="#D2D1DA" Width="16" Height="16" HorizontalAlignment="Left">
+                                                    <Ellipse.RenderTransform>
+                                                        <TranslateTransform X="0"/>
+                                                    </Ellipse.RenderTransform>
+                                                </Ellipse>
                                             </Border>
                                             <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Track" Property="BorderBrush" Value="#686775"/>
+                                                </Trigger>
                                                 <Trigger Property="IsChecked" Value="True">
                                                     <Setter TargetName="Track" Property="Background" Value="#4A7DFF"/>
-                                                    <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
+                                                    <Setter TargetName="Track" Property="BorderBrush" Value="#6690FF"/>
+                                                    <Setter TargetName="Thumb" Property="Fill" Value="White"/>
+                                                    <Trigger.EnterActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <DoubleAnimation Storyboard.TargetName="Thumb"
+                                                                                 Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                                                 To="18" Duration="0:0:0.15">
+                                                                    <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                                                </DoubleAnimation>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </Trigger.EnterActions>
+                                                    <Trigger.ExitActions>
+                                                        <BeginStoryboard>
+                                                            <Storyboard>
+                                                                <DoubleAnimation Storyboard.TargetName="Thumb"
+                                                                                 Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                                                 To="0" Duration="0:0:0.15">
+                                                                    <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                                                </DoubleAnimation>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </Trigger.ExitActions>
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
                                     </ToggleButton.Template>
                                 </ToggleButton>
                             </DockPanel>
-                            <TextBlock Text="Hide the launcher and other widgets. Hover at the launcher's position to reveal the AI input; move away to hide it. Ctrl+Alt+Left briefly outlines its hover position. Ctrl+Left copies in the active app while this mode is enabled."
+                            <TextBlock Text="Hides the dock and open widgets. Hover the saved anchor to reveal Quick AI; move away to hide. Ctrl+Alt+Left outlines the anchor; Ctrl+Left copies in the active app."
                                        Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"/>
                         </StackPanel>
                     </Border>
                     </Expander>
-                    <Button Content="Quick AI - Capture &amp; layout" Click="HoverAiSettings_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="10,8" Margin="0,0,0,12"/>
+                    <Button Content="Quick AI — Capture &amp; layout" Click="HoverAiSettings_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="10,8" Margin="0,0,0,12"/>
                     <Expander Header="Google Calendar" Style="{StaticResource CompactSettingsExpander}">
                     <Border Background="{StaticResource ChipBg}" CornerRadius="12" Padding="12">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                <TextBlock Text="GOOGLE CALENDAR" Foreground="#7fa8ff" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
+                                <TextBlock Text="GOOGLE CALENDAR" Foreground="#7FA8FF" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
                                 <Border x:Name="GoogleStatusBadge" Background="#22FFFFFF" CornerRadius="8" Padding="6,1" Margin="8,0,0,0">
                                     <TextBlock x:Name="GoogleStatusText" Text="Not connected" Foreground="{StaticResource MutedBrush}" FontSize="10"/>
                                 </Border>
                             </StackPanel>
                             <TextBlock Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10" LineHeight="17">
-                                1. console.cloud.google.com → create a project → Enable "Google Calendar API"<LineBreak/>
-                                2. "OAuth consent screen" → External → add your email under "Test users"<LineBreak/>
-                                3. "Credentials" → Create Credentials → OAuth client ID → Web application<LineBreak/>
+                                1. console.cloud.google.com → create a project → enable Google Calendar &amp; Tasks APIs<LineBreak/>
+                                2. OAuth consent screen → External → add your email under Test users<LineBreak/>
+                                3. Credentials → Create OAuth client ID → Web application<LineBreak/>
                                 4. Authorized redirect URI:<LineBreak/>
                                 http://127.0.0.1:42813/callback<LineBreak/>
-                                5. Copy Client ID + Client secret into the fields below
+                                5. Paste Client ID and Client secret below
                             </TextBlock>
                             <TextBlock Text="Client ID" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,4"/>
                             <TextBox x:Name="GoogleClientIdInput" Style="{StaticResource InputStyle}" Margin="0,0,0,8"/>
-                            <TextBlock Text="Client Secret" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBlock Text="Client secret" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,4"/>
                             <PasswordBox x:Name="GoogleClientSecretInput" Style="{StaticResource PasswordInputStyle}"/>
                         </StackPanel>
                     </Border>
                     </Expander>
 
                     <Expander Header="Startup &amp; session" Style="{StaticResource CompactSettingsExpander}">
-                    <Border Background="{StaticResource ChipBg}" CornerRadius="12" Padding="12" Margin="0,12,0,0">
+                    <Border Background="{StaticResource ChipBg}" CornerRadius="12" Padding="12" Margin="0,6,0,0">
                         <StackPanel>
-                            <StackPanel Orientation="Horizontal">
-                                <CheckBox x:Name="AutoStartCheck" Foreground="White" VerticalAlignment="Center" Click="AutoStartCheck_Click"/>
-                                <TextBlock Text="Start with Windows" Foreground="White" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
+                            <CheckBox x:Name="AutoStartCheck" Content="Start with Windows" Foreground="White" VerticalAlignment="Center" Click="AutoStartCheck_Click"/>
                             <Border Height="1" Background="#18FFFFFF" Margin="0,11,0,10"/>
-                            <StackPanel Orientation="Horizontal">
-                                <CheckBox x:Name="RestoreSessionCheck" Foreground="White" VerticalAlignment="Top" Margin="0,2,0,0" Click="RestoreSessionCheck_Click"/>
-                                <StackPanel Margin="6,0,0,0">
+                            <CheckBox x:Name="RestoreSessionCheck" Foreground="White" VerticalContentAlignment="Top" Click="RestoreSessionCheck_Click">
+                                <StackPanel>
                                     <TextBlock Text="Restore work session" Foreground="White" FontSize="12"/>
-                                    <TextBlock Text="Reopen widgets that were open, at their previous position and size."
+                                    <TextBlock Text="Reopen widgets that were open at their previous position and size."
                                                Foreground="{StaticResource MutedBrush}" FontSize="10.5"
                                                TextWrapping="Wrap" Margin="0,3,0,0"/>
                                 </StackPanel>
-                            </StackPanel>
+                            </CheckBox>
                         </StackPanel>
                     </Border>
                     </Expander>
 
                     <Expander Header="Notion sync" Style="{StaticResource CompactSettingsExpander}">
-                    <Border Background="{StaticResource ChipBg}" CornerRadius="12" Padding="12" Margin="0,12,0,0">
+                    <Border Background="{StaticResource ChipBg}" CornerRadius="12" Padding="12" Margin="0,6,0,0">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                <TextBlock Text="NOTION SYNC" Foreground="#7fa8ff" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
+                                <TextBlock Text="NOTION SYNC" Foreground="#7FA8FF" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
                                 <Border x:Name="NotionStatusBadge" Background="#22FFFFFF" CornerRadius="8" Padding="6,1" Margin="8,0,0,0">
                                     <TextBlock x:Name="NotionStatusText" Text="Off" Foreground="{StaticResource MutedBrush}" FontSize="10"/>
                                 </Border>
                             </StackPanel>
                             <TextBlock Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10" LineHeight="17">
-                                Syncs supported text, formatting, images and attachments every 15s. Local copies are kept before remote body changes.<LineBreak/><LineBreak/>
-                                1. notion.so/my-integrations → New → Access token → copy the secret<LineBreak/>
-                                2. Open a page in Notion → "..." → Connections → add that integration<LineBreak/>
-                                3. Copy the Page ID from that page URL (last 32 characters) into the field below
+                                Syncs supported text, formatting, images, and attachments every 15s. Local copies are preserved before remote body changes.<LineBreak/><LineBreak/>
+                                1. notion.so/my-integrations → New integration → copy secret token<LineBreak/>
+                                2. Open target Notion page → Connections → add the integration<LineBreak/>
+                                3. Copy the 32-character Page ID from the page URL into the field below
                             </TextBlock>
-                            <TextBlock Text="Integration Token" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBlock Text="Integration token" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,4"/>
                             <PasswordBox x:Name="NotionTokenInput" Style="{StaticResource PasswordInputStyle}" Margin="0,0,0,8"/>
-                            <TextBlock Text="Parent Page ID" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBlock Text="Parent page ID" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,4"/>
                             <TextBox x:Name="NotionPageIdInput" Style="{StaticResource InputStyle}" Margin="0,0,0,8"/>
-                            <TextBlock Text="Database ID (optional — reuse an existing notes table)" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,4"/>
-                            <TextBox x:Name="NotionDatabaseIdInput" Style="{StaticResource InputStyle}" Margin="0,0,0,8"/>
-                            <StackPanel Orientation="Horizontal">
-                                <CheckBox x:Name="NotionEnabledCheck" Foreground="White" VerticalAlignment="Center"/>
-                                <TextBlock Text="Enable Notion sync" Foreground="White" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
+                            <TextBlock Text="Database ID (optional — reuse existing table)" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBox x:Name="NotionDatabaseIdInput" Style="{StaticResource InputStyle}" Margin="0,0,0,10"/>
+                            <CheckBox x:Name="NotionEnabledCheck" Content="Enable Notion sync" Foreground="White" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Border>
                     </Expander>
@@ -137,7 +162,7 @@
                     <Expander Header="Shortcuts" Style="{StaticResource CompactSettingsExpander}"><local:WidgetShortcutsView Foreground="{StaticResource MutedBrush}"/></Expander>
 
                     <Button x:Name="LoadBtn" Content="Save settings" Click="LoadBtn_Click" Style="{StaticResource PrimaryBtnStyle}" Margin="0,14,0,8" HorizontalAlignment="Stretch"/>
-                    <Button x:Name="LogoutBtn" Content="Log out (Google Calendar)" Click="LogoutBtn_Click" Style="{StaticResource DangerBtnStyle}" HorizontalAlignment="Stretch"/>
+                    <Button x:Name="LogoutBtn" Content="Disconnect Google" Click="LogoutBtn_Click" Style="{StaticResource DangerBtnStyle}" HorizontalAlignment="Stretch"/>
                     <TextBlock x:Name="SettingsStatus" Foreground="#8FE0A8" FontSize="11" Margin="0,10,0,0" TextWrapping="Wrap"/>
                 </StackPanel>
             </ScrollViewer>

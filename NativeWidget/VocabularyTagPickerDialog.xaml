@@ -43,7 +43,7 @@
                     <TextBlock Text="Vocabulary tags" Foreground="White" FontSize="13" FontWeight="SemiBold"/>
                     <TextBlock Text="Used only in the vocabulary notebook" Foreground="{StaticResource MutedBrush}" FontSize="9.5" Margin="0,2,0,0"/>
                 </StackPanel>
-                <Button Grid.Column="1" Content="&#xE710;" FontFamily="Segoe MDL2 Assets" ToolTip="Create tag"
+                <Button Grid.Column="1" Content="&#xE710;" FontFamily="Segoe MDL2 Assets" ToolTip="Create tag" AutomationProperties.Name="Create vocabulary tag"
                         Click="AddTag_Click" Style="{StaticResource IconBtnStyle}"/>
             </Grid>
             <TextBlock x:Name="EmptyHint" Text="No tags yet. Click + to create one." Foreground="{StaticResource MutedBrush}"

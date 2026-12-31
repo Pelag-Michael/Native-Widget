@@ -448,6 +448,8 @@ public partial class TasksWindow : Window
                 Style = (Style)FindResource("IconBtnStyle"),
                 Foreground = (Brush)FindResource("MutedBrush"),
             };
+            btn.ToolTip = collapsed ? "Expand subtasks" : "Collapse subtasks";
+            System.Windows.Automation.AutomationProperties.SetName(btn, collapsed ? "Expand subtasks" : "Collapse subtasks");
             btn.Click += (_, _) =>
             {
                 if (!_collapsedParents.Add(task.Id)) _collapsedParents.Remove(task.Id);
@@ -473,6 +475,8 @@ public partial class TasksWindow : Window
             Style = (Style)FindResource("IconBtnStyle"),
             Foreground = task.Completed ? (Brush)FindResource("AccentBrush") : (Brush)FindResource("MutedBrush"),
         };
+        System.Windows.Automation.AutomationProperties.SetName(check, task.Completed ? "Mark task incomplete" : "Mark task complete");
+        check.ToolTip = task.Completed ? "Mark incomplete" : "Mark complete";
         check.Click += async (_, _) =>
         {
             await GoogleTasksService.ToggleTaskAsync(_config, listId, task.Id, !task.Completed);
@@ -590,6 +594,7 @@ public partial class TasksWindow : Window
             ToolTip = "Set due date",
             Style = (Style)FindResource("IconBtnStyle"),
         };
+        System.Windows.Automation.AutomationProperties.SetName(dueBtn, "Set due date");
         dueBtn.Click += async (_, _) =>
         {
             var (changed, date) = DueDateDialog.Show(this, task.Due);
@@ -607,6 +612,8 @@ public partial class TasksWindow : Window
             Height = 22,
             Style = (Style)FindResource("IconBtnStyle"),
         };
+        System.Windows.Automation.AutomationProperties.SetName(del, "Delete task");
+        del.ToolTip = "Delete task";
         del.Click += async (_, _) =>
         {
             if (children is { Count: > 0 })
@@ -639,6 +646,7 @@ public partial class TasksWindow : Window
                 ToolTip = "Add subtask",
                 Style = (Style)FindResource("IconBtnStyle"),
             };
+            System.Windows.Automation.AutomationProperties.SetName(addSub, "Add subtask");
             addSub.Click += async (_, _) =>
             {
                 var subTitle = PromptDialog.Show(this, "New subtask", "");
@@ -661,6 +669,7 @@ public partial class TasksWindow : Window
             Style = (Style)FindResource("IconBtnStyle"),
             Foreground = ItemProjectTagsService.Get("task", task.Id) != null ? (Brush)FindResource("AccentBrush") : (Brush)FindResource("MutedBrush"),
         };
+        System.Windows.Automation.AutomationProperties.SetName(tagBtn, "Assign project");
         tagBtn.Click += (_, _) =>
         {
             var picked = ProjectPickerDialog.Show(this, ItemProjectTagsService.Get("task", task.Id));
@@ -681,6 +690,7 @@ public partial class TasksWindow : Window
             Style = (Style)FindResource("IconBtnStyle"),
             Foreground = labels.Count > 0 ? (Brush)FindResource("AccentBrush") : (Brush)FindResource("MutedBrush"),
         };
+        System.Windows.Automation.AutomationProperties.SetName(labelBtn, "Assign labels");
         labelBtn.Click += (_, _) =>
         {
             var picked = LabelPickerDialog.Show(this, labels);

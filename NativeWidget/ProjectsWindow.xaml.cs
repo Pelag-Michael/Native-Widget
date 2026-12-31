@@ -68,7 +68,9 @@ public partial class ProjectsWindow : Window
 
             if (!string.IsNullOrWhiteSpace(current.FolderPath))
             {
-                CurrentFolder.Text = "📁 " + current.FolderPath;
+                CurrentFolder.Inlines.Clear();
+                CurrentFolder.Inlines.Add(new System.Windows.Documents.Run("\uE8B7") { FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 10.5 });
+                CurrentFolder.Inlines.Add(new System.Windows.Documents.Run("  " + current.FolderPath));
                 CurrentFolder.Visibility = Visibility.Visible;
             }
             else
@@ -112,21 +114,25 @@ public partial class ProjectsWindow : Window
             text.Children.Add(name);
             if (!string.IsNullOrWhiteSpace(project.FolderPath))
             {
-                text.Children.Add(new TextBlock
+                var folderBlock = new TextBlock
                 {
-                    Text = "📁 " + project.FolderPath,
                     Foreground = new SolidColorBrush(Color.FromRgb(0x9B, 0x9B, 0xA6)),
                     FontSize = 10.5,
                     TextWrapping = TextWrapping.Wrap,
                     Margin = new Thickness(0, 2, 0, 0),
-                });
+                };
+                folderBlock.Inlines.Add(new System.Windows.Documents.Run("\uE8B7") { FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 10 });
+                folderBlock.Inlines.Add(new System.Windows.Documents.Run("  " + project.FolderPath));
+                text.Children.Add(folderBlock);
             }
             text.MouseLeftButtonUp += (_, _) => { ProjectsService.SetCurrent(project.Id); Render(); };
 
             var actions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
-            var editBtn = new Button { Content = "\uE70F", Style = (Style)FindResource("IconBtnStyle"), Width = 22, Height = 22, FontSize = 11, ToolTip = "Edit" };
+            var editBtn = new Button { Content = "\uE70F", Style = (Style)FindResource("IconBtnStyle"), Width = 22, Height = 22, FontSize = 11, ToolTip = "Edit project" };
+            System.Windows.Automation.AutomationProperties.SetName(editBtn, "Edit project");
             editBtn.Click += (_, _) => EditProject(project.Id);
-            var delBtn = new Button { Content = "\uE74D", Style = (Style)FindResource("IconBtnStyle"), Width = 22, Height = 22, FontSize = 11, ToolTip = "Delete" };
+            var delBtn = new Button { Content = "\uE74D", Style = (Style)FindResource("IconBtnStyle"), Width = 22, Height = 22, FontSize = 11, ToolTip = "Delete project" };
+            System.Windows.Automation.AutomationProperties.SetName(delBtn, "Delete project");
             delBtn.Click += (_, _) =>
             {
                 if (MessageBox.Show($"Delete project \"{project.Name}\"?", "Confirm", MessageBoxButton.YesNo) == MessageBoxResult.Yes)

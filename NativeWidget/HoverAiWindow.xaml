@@ -10,60 +10,69 @@
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Arrow"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
             <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
                 <Border x:Name="HoverFrame" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="6" Padding="{TemplateBinding Padding}">
                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
                 <ControlTemplate.Triggers>
                     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="HoverFrame" Property="Background" Value="#14FFFFFF"/><Setter TargetName="HoverFrame" Property="BorderBrush" Value="#45FFFFFF"/></Trigger>
-                    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.3"/></Trigger>
+                    <Trigger Property="IsPressed" Value="True"><Setter TargetName="HoverFrame" Property="Background" Value="#26FFFFFF"/><Setter TargetName="HoverFrame" Property="BorderBrush" Value="#66FFFFFF"/></Trigger>
+                    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.35"/></Trigger>
                 </ControlTemplate.Triggers>
             </ControlTemplate></Setter.Value></Setter>
         </Style>
         <Style x:Key="CopyHoverButton" TargetType="Button" BasedOn="{StaticResource IconHoverButton}">
-            <Style.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.3"/></Trigger></Style.Triggers>
+            <Style.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.35"/></Trigger></Style.Triggers>
         </Style>
         <SolidColorBrush x:Key="HoverText" Color="#EEEEF2"/>
         <SolidColorBrush x:Key="HoverPanel" Color="#131217"/>
         <Style x:Key="HoverCodexCombo" TargetType="ComboBox">
             <Setter Property="Foreground" Value="{DynamicResource HoverText}"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
             <Setter Property="ItemContainerStyle">
                 <Setter.Value><Style TargetType="ComboBoxItem">
                     <Setter Property="Foreground" Value="{DynamicResource HoverText}"/>
-                    <Setter Property="Padding" Value="7,5"/>
+                    <Setter Property="Padding" Value="8,5"/>
                     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
-                        <Border x:Name="ItemBorder" Background="Transparent" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
-                        <ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="ItemBorder" Property="Background" Value="#25FFFFFF"/></Trigger></ControlTemplate.Triggers>
+                        <Border x:Name="ItemBorder" Background="Transparent" CornerRadius="6" Margin="3,1" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+                        <ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="ItemBorder" Property="Background" Value="#22FFFFFF"/></Trigger></ControlTemplate.Triggers>
                     </ControlTemplate></Setter.Value></Setter>
                 </Style></Setter.Value>
             </Setter>
             <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
                 <Grid>
-                    <Border Background="{DynamicResource HoverPanel}" CornerRadius="7" BorderBrush="#35FFFFFF" BorderThickness="1"/>
-                    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="25"/></Grid.ColumnDefinitions>
-                        <ContentPresenter x:Name="Selection" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" Margin="7,5" VerticalAlignment="Center" IsHitTestVisible="False"/>
-                        <TextBox x:Name="PART_EditableTextBox" Style="{x:Null}" Visibility="Collapsed" Background="Transparent" BorderThickness="0" Padding="7,5" Foreground="{TemplateBinding Foreground}" CaretBrush="{TemplateBinding Foreground}" IsReadOnly="{TemplateBinding IsReadOnly}"/>
+                    <Border x:Name="ComboChrome" Background="{DynamicResource HoverPanel}" CornerRadius="8" BorderBrush="#26FFFFFF" BorderThickness="1"/>
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="26"/></Grid.ColumnDefinitions>
+                        <ContentPresenter x:Name="Selection" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" Margin="8,5" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                        <TextBox x:Name="PART_EditableTextBox" Style="{x:Null}" Visibility="Collapsed" Background="Transparent" BorderThickness="0" Padding="8,5" Foreground="{TemplateBinding Foreground}" CaretBrush="{TemplateBinding Foreground}" IsReadOnly="{TemplateBinding IsReadOnly}"/>
                         <ToggleButton Grid.Column="1" Focusable="False" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Foreground="{DynamicResource HoverIcons}">
-                            <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"><TextBlock Text="&#x2304;" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></ToggleButton.Template>
+                            <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"><TextBlock Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="9.5" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></ToggleButton.Template>
                         </ToggleButton>
                     </Grid>
                     <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False">
-                        <Border Background="{DynamicResource HoverPanel}" BorderBrush="#35FFFFFF" BorderThickness="1" CornerRadius="7" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="220">
-                            <ScrollViewer><ItemsPresenter/></ScrollViewer>
+                        <Border Background="{DynamicResource HoverPanel}" BorderBrush="#2AFFFFFF" BorderThickness="1" CornerRadius="8" Margin="0,3,0,0" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="220">
+                            <ScrollViewer Margin="0,3"><ItemsPresenter/></ScrollViewer>
                         </Border>
                     </Popup>
                 </Grid>
-                <ControlTemplate.Triggers><Trigger Property="IsEditable" Value="True"><Setter TargetName="Selection" Property="Visibility" Value="Collapsed"/><Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/></Trigger></ControlTemplate.Triggers>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ComboChrome" Property="BorderBrush" Value="#42FFFFFF"/></Trigger>
+                    <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="ComboChrome" Property="BorderBrush" Value="#4A7DFF"/></Trigger>
+                    <Trigger Property="IsDropDownOpen" Value="True"><Setter TargetName="ComboChrome" Property="BorderBrush" Value="#4A7DFF"/></Trigger>
+                    <Trigger Property="IsEditable" Value="True"><Setter TargetName="Selection" Property="Visibility" Value="Collapsed"/><Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/></Trigger>
+                </ControlTemplate.Triggers>
             </ControlTemplate></Setter.Value></Setter>
         </Style>
         <SolidColorBrush x:Key="HoverIcons" Color="#EEEEF2"/>
         <Style TargetType="Slider">
             <Setter Property="Focusable" Value="False"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Slider">
-                        <Grid Height="18" Background="Transparent">
-                            <Border Height="4" CornerRadius="2" Background="#26FFFFFF" VerticalAlignment="Center"/>
+                        <Grid Height="20" Background="Transparent">
+                            <Border Height="4" CornerRadius="2" Background="#1EFFFFFF" VerticalAlignment="Center"/>
                             <Track x:Name="PART_Track">
                                 <Track.DecreaseRepeatButton>
                                     <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
@@ -84,16 +93,29 @@
                                     </RepeatButton>
                                 </Track.IncreaseRepeatButton>
                                 <Track.Thumb>
-                                    <Thumb Width="13" Height="13" Focusable="False">
+                                    <Thumb Width="14" Height="14" Focusable="False">
                                         <Thumb.Template>
                                             <ControlTemplate TargetType="Thumb">
-                                                <Ellipse Fill="{DynamicResource HoverIcons}"/>
+                                                <Ellipse x:Name="ThumbCircle" Width="14" Height="14" Fill="{DynamicResource HoverIcons}" Stroke="#26000000" StrokeThickness="1"/>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ThumbCircle" Property="Stroke" Value="#4A7DFF"/>
+                                                        <Setter TargetName="ThumbCircle" Property="StrokeThickness" Value="2"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsDragging" Value="True">
+                                                        <Setter TargetName="ThumbCircle" Property="Stroke" Value="#7FA8FF"/>
+                                                        <Setter TargetName="ThumbCircle" Property="StrokeThickness" Value="2.5"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
                                             </ControlTemplate>
                                         </Thumb.Template>
                                     </Thumb>
                                 </Track.Thumb>
                             </Track>
                         </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.40"/></Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -102,37 +124,37 @@
     <Border x:Name="Chrome" MouseLeftButtonDown="Chrome_Drag" Background="Transparent" CornerRadius="12" Padding="10" BorderThickness="0">
         <StackPanel>
             <Grid>
-            <Button x:Name="CompactRevealButton" Content="&#x22EF;" Width="30" Height="24" Visibility="Collapsed" HorizontalAlignment="Left" Click="CompactReveal_Click" Style="{StaticResource IconHoverButton}" Padding="0"/>
+            <Button x:Name="CompactRevealButton" Content="&#xE712;" FontFamily="Segoe MDL2 Assets" Width="30" Height="24" Visibility="Collapsed" HorizontalAlignment="Left" Click="CompactReveal_Click" Style="{StaticResource IconHoverButton}" Padding="0" ToolTip="Hover 1.5s or click to expand" AutomationProperties.Name="Reveal Quick AI bar"/>
             <Grid x:Name="ActionBar">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <Button x:Name="BarSettingsButton" Grid.Column="0" Content="&#xE713;" FontFamily="Segoe MDL2 Assets" Click="BarSettings_Click" Visibility="Collapsed" Style="{StaticResource IconHoverButton}" Padding="6,3" Margin="0,0,4,0"/>
+                <Button x:Name="BarSettingsButton" Grid.Column="0" Content="&#xE713;" FontFamily="Segoe MDL2 Assets" Click="BarSettings_Click" Visibility="Collapsed" Style="{StaticResource IconHoverButton}" Padding="6,3" Margin="0,0,4,0" ToolTip="Bar appearance" AutomationProperties.Name="Bar appearance"/>
                 <Border Visibility="Collapsed" Background="Transparent" MouseLeftButtonDown="Title_Drag" Cursor="SizeAll">
                     <StackPanel Orientation="Horizontal" Margin="0">
                         <TextBlock x:Name="TitleText" Visibility="Collapsed" Text="" FontWeight="SemiBold" VerticalAlignment="Center"/>
                         <Ellipse x:Name="PasteDot" Width="5" Height="5" Fill="White" Margin="8,0,0,0" Visibility="Collapsed"/>
                     </StackPanel>
                 </Border>
-                <Button x:Name="PasteButton" MinWidth="26" Grid.Column="1" Content="&#xE77F;" FontFamily="Segoe MDL2 Assets" Click="Paste_Click" Style="{StaticResource IconHoverButton}" Padding="7,4"/>
-                <Thumb x:Name="MainDragHandle" Grid.Column="2" Width="20" Margin="4,0,0,0" Cursor="Arrow" DragStarted="MainDrag_Started" DragDelta="MainDrag_Delta" DragCompleted="MainDrag_Completed">
+                <Button x:Name="PasteButton" MinWidth="26" Grid.Column="1" Content="&#xE77F;" FontFamily="Segoe MDL2 Assets" Click="Paste_Click" Style="{StaticResource IconHoverButton}" Padding="7,4" ToolTip="Queue clipboard (Ctrl+Down)" AutomationProperties.Name="Queue clipboard"/>
+                <Thumb x:Name="MainDragHandle" Grid.Column="2" Width="20" Margin="4,0,0,0" Cursor="Arrow" DragStarted="MainDrag_Started" DragDelta="MainDrag_Delta" DragCompleted="MainDrag_Completed" ToolTip="Drag to move" AutomationProperties.Name="Move Quick AI bar">
                     <Thumb.Template><ControlTemplate TargetType="Thumb">
                         <Border x:Name="GripFrame" Background="Transparent" CornerRadius="6"><TextBlock Text="&#x283F;" FontFamily="Segoe UI Symbol" FontSize="{TemplateBinding FontSize}" Foreground="{DynamicResource HoverIcons}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                         <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="GripFrame" Property="Background" Value="#14FFFFFF"/></Trigger></ControlTemplate.Triggers>
                     </ControlTemplate></Thumb.Template>
                 </Thumb>
-                <Button x:Name="CopyResponseButton" Grid.Column="3" Content="&#xE8C8;" FontFamily="Segoe MDL2 Assets" IsEnabled="False" Click="CopyResponse_Click" Style="{StaticResource CopyHoverButton}" Margin="4,0,0,0" Padding="5,3" FontSize="10"/>
-                <Button x:Name="SendButton" Grid.Column="4" Content="&#x2191;" Click="Ask_Click" Style="{StaticResource IconHoverButton}" Margin="4,0,0,0" Padding="7,3" FontSize="11"/>
-                <Button Grid.Column="5" Content="+" Click="FollowUp_Click" Style="{StaticResource IconHoverButton}" Margin="4,0,0,0" Padding="7,1" FontSize="11"/>
-                <Button x:Name="ResetButton" Grid.Column="6" Content="&#xE777;" FontFamily="Segoe MDL2 Assets" Click="Clear_Click" Style="{StaticResource IconHoverButton}" Margin="4,0,0,0" Padding="7,3" FontSize="11"/>
-                <Button Grid.Column="7" Content="&#x22EF;" Click="Options_Click" Style="{StaticResource IconHoverButton}" Margin="4,0,0,0" Padding="7,1" FontSize="11"/>
+                <Button x:Name="CopyResponseButton" Grid.Column="3" Content="&#xE8C8;" FontFamily="Segoe MDL2 Assets" IsEnabled="False" Click="CopyResponse_Click" Style="{StaticResource CopyHoverButton}" Margin="4,0,0,0" Padding="5,3" FontSize="10" ToolTip="Copy response" AutomationProperties.Name="Copy response"/>
+                <Button x:Name="SendButton" Grid.Column="4" Content="&#x2191;" Click="Ask_Click" Style="{StaticResource IconHoverButton}" Margin="4,0,0,0" Padding="7,3" FontSize="11" ToolTip="Send draft (Ctrl+Right)" AutomationProperties.Name="Send draft"/>
+                <Button x:Name="FollowUpButton" Grid.Column="5" Content="&#xE710;" FontFamily="Segoe MDL2 Assets" Click="FollowUp_Click" Style="{StaticResource IconHoverButton}" Margin="4,0,0,0" Padding="7,3" FontSize="10" ToolTip="Toggle follow-up input" AutomationProperties.Name="Toggle follow-up input"/>
+                <Button x:Name="ResetButton" Grid.Column="6" Content="&#xE777;" FontFamily="Segoe MDL2 Assets" Click="Clear_Click" Style="{StaticResource IconHoverButton}" Margin="4,0,0,0" Padding="7,3" FontSize="11" ToolTip="Reset input and response" AutomationProperties.Name="Reset Quick AI"/>
+                <Button x:Name="OptionsButton" Grid.Column="7" Content="&#xE712;" FontFamily="Segoe MDL2 Assets" Click="Options_Click" Style="{StaticResource IconHoverButton}" Margin="4,0,0,0" Padding="7,3" FontSize="11" ToolTip="Quick AI settings (Ctrl+Alt+C)" AutomationProperties.Name="Quick AI settings"/>
             </Grid>
             </Grid>
             <Grid x:Name="FollowUpPanel" Visibility="Collapsed">
-                <TextBox x:Name="QuestionInput" Style="{StaticResource InputStyle}" Background="Transparent" BorderThickness="0" BorderBrush="Transparent" Padding="2,3" TextWrapping="Wrap" TextChanged="Question_Changed" AcceptsReturn="True" VerticalScrollBarVisibility="Hidden"/>
+                <TextBox x:Name="QuestionInput" Style="{StaticResource InputStyle}" Background="Transparent" BorderThickness="0" BorderBrush="Transparent" Padding="2,3" TextWrapping="Wrap" VerticalContentAlignment="Top" TextChanged="Question_Changed" AcceptsReturn="True" VerticalScrollBarVisibility="Hidden"/>
             </Grid>
             <StackPanel x:Name="ResponsePanel" Visibility="Collapsed" Margin="0,8,0,0">
                 <DockPanel Margin="0,0,0,5">
                     <TextBlock x:Name="ResponseLabel" Text="AI" FontSize="10" Opacity="0.6" VerticalAlignment="Center"/>
-                    <Button Content="×" Click="CloseResponse_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="5,0" FontSize="10" HorizontalAlignment="Right"/>
+                    <Button Content="&#xE711;" FontFamily="Segoe MDL2 Assets" Click="CloseResponse_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="6,4" FontSize="9.5" HorizontalAlignment="Right" ToolTip="Hide response" AutomationProperties.Name="Hide response"/>
                 </DockPanel>
                 <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <TextBlock x:Name="AnswerText" Text="" TextWrapping="Wrap" Opacity="0.9"/>
@@ -144,12 +166,12 @@
                 <TextBlock Text="Drag corners to resize; Shift + drag a corner to move." TextWrapping="Wrap" FontSize="10" Opacity="0.65" Margin="0,0,0,8"/>
                 <TextBlock Text="Compact icon: hold Ctrl, enter the icon and move; release Ctrl to save." TextWrapping="Wrap" FontSize="10" Opacity="0.65" Margin="0,0,0,8"/>
                 <Expander Header="Locate colors" Style="{StaticResource CompactSettingsExpander}"><StackPanel>
-                    <TextBlock Text="Bấm liên tiếp trong 2s: viền lần 1 → viền lần 2 → icon ba chấm sáng 100% trong 1.8s." TextWrapping="Wrap" FontSize="10" Opacity="0.65" Margin="0,0,0,6"/>
+                    <TextBlock Text="Press repeatedly within 2s: 1st outline → 2nd outline → 100% compact icon for 1.8s." TextWrapping="Wrap" FontSize="10" Opacity="0.65" Margin="0,0,0,6"/>
                     <WrapPanel>
                         <Button x:Name="LocateFirstColorButton" Tag="1" Click="LocateColor_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,4"><StackPanel Orientation="Horizontal"><Border x:Name="LocateFirstSwatch" Width="13" Height="13" CornerRadius="6" Margin="0,0,6,0"/><TextBlock Text="First"/></StackPanel></Button>
                         <Button x:Name="LocateSecondColorButton" Tag="2" Click="LocateColor_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,4" Margin="5,0,0,0"><StackPanel Orientation="Horizontal"><Border x:Name="LocateSecondSwatch" Width="13" Height="13" CornerRadius="6" Margin="0,0,6,0"/><TextBlock Text="Second"/></StackPanel></Button>
                     </WrapPanel>
-                    <Button x:Name="CompactIconColorButton" Tag="3" Click="LocateColor_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,4" HorizontalAlignment="Left" Margin="0,5,0,0"><StackPanel Orientation="Horizontal"><Border x:Name="CompactIconSwatch" Width="13" Height="13" CornerRadius="6" Margin="0,0,6,0"/><TextBlock Text="Icon ba chấm / lần 3"/></StackPanel></Button>
+                    <Button x:Name="CompactIconColorButton" Tag="3" Click="LocateColor_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,4" HorizontalAlignment="Left" Margin="0,5,0,0"><StackPanel Orientation="Horizontal"><Border x:Name="CompactIconSwatch" Width="13" Height="13" CornerRadius="6" Margin="0,0,6,0"/><TextBlock Text="Compact icon / 3rd press"/></StackPanel></Button>
                     <StackPanel x:Name="LocatePicker" Visibility="Collapsed" Margin="0,8,0,0">
                         <local:ColorWheel x:Name="LocateWheel" HorizontalAlignment="Center"/>
                         <TextBlock Text="Brightness" FontSize="10" Margin="0,4,0,0"/>
@@ -165,7 +187,7 @@
                     <ComboBoxItem Content="low"/><ComboBoxItem Content="medium"/><ComboBoxItem Content="high"/><ComboBoxItem Content="xhigh"/><ComboBoxItem Content="max"/>
                 </ComboBox>
                 <TextBlock Text="System prompt" FontSize="11" Margin="0,5,0,4"/>
-                <TextBox x:Name="SystemPromptInput" Style="{StaticResource InputStyle}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70" MaxHeight="160" VerticalScrollBarVisibility="Auto" TextChanged="SystemPrompt_Changed" Margin="0,0,0,4"/>
+                <TextBox x:Name="SystemPromptInput" Style="{StaticResource InputStyle}" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" MinHeight="70" MaxHeight="160" VerticalScrollBarVisibility="Auto" TextChanged="SystemPrompt_Changed" Margin="0,0,0,4"/>
                 <TextBlock Text="Saved automatically. Changing this starts a new chat on the next Send." TextWrapping="Wrap" FontSize="10" Opacity="0.65" Margin="0,0,0,8"/>
                 <WrapPanel Margin="0,0,0,5">
                     <Button x:Name="LoadModelsButton" Content="Load models" Click="LoadModels_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,4" FontSize="10"/>
@@ -179,7 +201,7 @@
                     <TextBlock Text="Name" FontSize="10" Margin="0,0,0,3"/>
                     <TextBox x:Name="PromptPresetNameInput" Style="{StaticResource InputStyle}" TextChanged="PromptPreset_Changed" Margin="0,0,0,6"/>
                     <TextBlock Text="Prompt" FontSize="10" Margin="0,0,0,3"/>
-                    <TextBox x:Name="PromptPresetTextInput" Style="{StaticResource InputStyle}" TextChanged="PromptPreset_Changed" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="90" MaxHeight="240" VerticalScrollBarVisibility="Auto" Margin="0,0,0,6"/>
+                    <TextBox x:Name="PromptPresetTextInput" Style="{StaticResource InputStyle}" TextChanged="PromptPreset_Changed" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" MinHeight="90" MaxHeight="240" VerticalScrollBarVisibility="Auto" Margin="0,0,0,6"/>
                     <WrapPanel>
                         <Button x:Name="PromptPresetNewButton" Content="New" Click="PromptPresetNew_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,4"/>
                         <Button x:Name="PromptPresetDuplicateButton" Content="Duplicate" Click="PromptPresetDuplicate_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,4" Margin="4,0,0,0"/>
@@ -195,7 +217,7 @@
                 <TextBlock Text="Ctrl + Left copies the selection, adds it to input and sends." TextWrapping="Wrap" FontSize="10" Opacity="0.65" Margin="0,0,0,8"/>
                 <CheckBox x:Name="ScreenshotAutoSendCheck" Content="Screenshot to AI" Click="ScreenshotMode_Changed" Margin="0,0,0,6"/>
                 <TextBlock Text="Capture the current area and send it immediately with this prompt." TextWrapping="Wrap" FontSize="10" Opacity="0.65" Margin="0,0,0,5"/>
-                <TextBox x:Name="ScreenshotPromptInput" Style="{StaticResource InputStyle}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="65" MaxHeight="160" VerticalScrollBarVisibility="Auto" TextChanged="ScreenshotMode_Changed" Margin="0,0,0,10"/>
+                <TextBox x:Name="ScreenshotPromptInput" Style="{StaticResource InputStyle}" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" MinHeight="65" MaxHeight="160" VerticalScrollBarVisibility="Auto" TextChanged="ScreenshotMode_Changed" Margin="0,0,0,10"/>
                 </StackPanel></Expander>
                 <Expander x:Name="CaptureSection" Header="Capture area &amp; files" Style="{StaticResource CompactSettingsExpander}"><StackPanel>
                 <CheckBox x:Name="CaptureRegionCheck" Content="Use fixed capture area" Click="Capture_Changed"/>
@@ -244,11 +266,11 @@
                         <CheckBox x:Name="FollowUpAutoHeightCheck" Content="Auto height" Click="Appearance_Changed" Margin="0,6,0,0"/>
                     </StackPanel>
                     <StackPanel x:Name="ShortcutsAppearanceGroup">
-                        <TextBlock Text="Cỡ chữ gốc" FontSize="11" Margin="0,8,0,2"/>
+                        <TextBlock Text="Base text size" FontSize="11" Margin="0,8,0,2"/>
                         <Slider x:Name="ShortcutsFontSlider" Minimum="6" Maximum="24" Value="10.5" ValueChanged="Appearance_ValueChanged"/>
                         <TextBlock Text="Opacity" FontSize="11" Margin="0,8,0,2"/>
                         <Slider x:Name="ShortcutsOpacitySlider" Minimum="0" Maximum="1" Value="1" ValueChanged="Appearance_ValueChanged"/>
-                        <CheckBox x:Name="ShortcutsTextOnlyCheck" Content="Chỉ hiện chữ" Click="Appearance_Changed" Margin="0,8,0,0"/>
+                        <CheckBox x:Name="ShortcutsTextOnlyCheck" Content="Text only" Click="Appearance_Changed" Margin="0,8,0,0"/>
                     </StackPanel>
                     <WrapPanel x:Name="PanelColorTargets" Margin="0,10,0,6">
                         <Button Content="Panel" Tag="Panel" Click="ColorTarget_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,5" FontSize="10" Margin="0,0,4,4"/>
@@ -260,8 +282,8 @@
                         <Button Content="AI text" Tag="AI text" Click="ColorTarget_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,5" FontSize="10" Margin="0,0,4,4"/>
                         <Button Content="Add panel" Tag="Add panel" Click="ColorTarget_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,5" FontSize="10" Margin="0,0,4,4"/>
                         <Button Content="Add text" Tag="Add text" Click="ColorTarget_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,5" FontSize="10" Margin="0,0,4,4"/>
-                        <Button Content="Nền phím tắt" Tag="Shortcuts panel" Click="ColorTarget_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,5" FontSize="10" Margin="0,0,4,4"/>
-                        <Button Content="Chữ phím tắt" Tag="Shortcuts text" Click="ColorTarget_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,5" FontSize="10" Margin="0,0,4,4"/>
+                        <Button Content="Shortcuts panel" Tag="Shortcuts panel" Click="ColorTarget_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,5" FontSize="10" Margin="0,0,4,4"/>
+                        <Button Content="Shortcuts text" Tag="Shortcuts text" Click="ColorTarget_Click" Style="{StaticResource SecondaryBtnStyle}" Padding="7,5" FontSize="10" Margin="0,0,4,4"/>
                     </WrapPanel>
                     <TextBlock x:Name="ColorTargetLabel" FontSize="11" HorizontalAlignment="Center"/>
                     <local:ColorWheel x:Name="Wheel" HorizontalAlignment="Center"/>

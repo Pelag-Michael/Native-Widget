@@ -30,7 +30,7 @@
                     <TextBlock Text="Projects" Foreground="White" FontSize="13" FontWeight="SemiBold"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <Button x:Name="AddBtn" Content="&#xE710;" ToolTip="Add project" Click="AddBtn_Click" Style="{StaticResource IconBtnStyle}"/>
+                    <Button x:Name="AddBtn" Content="&#xE710;" ToolTip="Add project" AutomationProperties.Name="Add project" Click="AddBtn_Click" Style="{StaticResource IconBtnStyle}"/>
                     <local:WidgetHeaderControls x:Name="HeaderControls"/>
                 </StackPanel>
             </Grid>
@@ -58,7 +58,7 @@
 
                     <StackPanel Grid.Column="2" VerticalAlignment="Top">
                         <local:ColorTagButton x:Name="CurrentColorBtn"/>
-                        <Button x:Name="CurrentEditBtn" Content="&#xE70F;" ToolTip="Edit" Click="EditCurrent_Click"
+                        <Button x:Name="CurrentEditBtn" Content="&#xE70F;" ToolTip="Edit project" AutomationProperties.Name="Edit project" Click="EditCurrent_Click"
                                 Style="{StaticResource IconBtnStyle}" Margin="0,4,0,0"/>
                     </StackPanel>
                 </Grid>
@@ -68,7 +68,7 @@
 
             <!-- Other projects -->
             <Grid Grid.Row="3">
-                <TextBlock x:Name="EmptyHint" Text="Only one project — tap + to add another." Foreground="{StaticResource MutedBrush}"
+                <TextBlock x:Name="EmptyHint" Text="No other projects. Click + to add one." Foreground="{StaticResource MutedBrush}"
                            FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Visibility="Collapsed"/>
                 <ListBox x:Name="ProjectsList" Background="Transparent" BorderThickness="0"
                          ScrollViewer.CanContentScroll="False"

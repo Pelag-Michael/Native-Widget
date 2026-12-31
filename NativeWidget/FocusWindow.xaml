@@ -7,6 +7,36 @@
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         Topmost="True" ShowInTaskbar="False" ResizeMode="CanResize"
         Left="410" Top="480" Closing="Window_Closing">
+    <Window.Resources>
+        <Style x:Key="SegmentTabButtonStyle" TargetType="Button">
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="7" RenderTransformOrigin="0.5,0.5">
+                            <Grid>
+                                <Border x:Name="Overlay" CornerRadius="7" Background="Transparent" IsHitTestVisible="False"/>
+                                <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Overlay" Property="Background" Value="#14FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Overlay" Property="Background" Value="#20000000"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0"/>
     </shell:WindowChrome.WindowChrome>
@@ -39,25 +69,11 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <Button x:Name="TabTimerBtn" Content="Focus Timer" Click="TabTimer_Click"
-                            Padding="8,5" FontWeight="SemiBold" FontSize="11.5"
-                            Background="{StaticResource AccentBrush}" Foreground="White"
-                            BorderThickness="0" Cursor="Hand">
-                        <Button.Resources>
-                            <Style TargetType="Border">
-                                <Setter Property="CornerRadius" Value="8"/>
-                            </Style>
-                        </Button.Resources>
-                    </Button>
+                            Style="{StaticResource SegmentTabButtonStyle}"
+                            Background="{StaticResource AccentBrush}" Foreground="White"/>
                     <Button x:Name="TabBudgetsBtn" Grid.Column="1" Content="Time Targets" Click="TabBudgets_Click"
-                            Padding="8,5" FontWeight="SemiBold" FontSize="11.5"
-                            Background="Transparent" Foreground="{StaticResource MutedBrush}"
-                            BorderThickness="0" Cursor="Hand">
-                        <Button.Resources>
-                            <Style TargetType="Border">
-                                <Setter Property="CornerRadius" Value="8"/>
-                            </Style>
-                        </Button.Resources>
-                    </Button>
+                            Style="{StaticResource SegmentTabButtonStyle}"
+                            Background="Transparent" Foreground="{StaticResource MutedBrush}"/>
                 </Grid>
             </Border>
 
@@ -65,7 +81,7 @@
             <!-- Panel 1: Focus Session (Pomodoro) -->
             <Grid x:Name="TimerPanel" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                    <TextBlock x:Name="TitleText" Text="Let's focus" Foreground="White" FontSize="22" FontWeight="Bold"
+                    <TextBlock x:Name="TitleText" Text="Focus session" Foreground="White" FontSize="22" FontWeight="Bold"
                                HorizontalAlignment="Center" Margin="0,0,0,12"/>
 
                     <Grid x:Name="PickerRow" HorizontalAlignment="Center" Margin="0,0,0,12">
@@ -73,23 +89,29 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <Border Background="{StaticResource ChipBg}" CornerRadius="10" Padding="16,10">
+                        <Border Background="{StaticResource ChipBg}" BorderBrush="{StaticResource PanelBorder}" BorderThickness="1" CornerRadius="10" Padding="16,10">
                             <StackPanel Orientation="Horizontal">
-                                <TextBox x:Name="MinutesInput" Text="25" Width="52" Background="Transparent" Foreground="White"
-                                         BorderThickness="0" FontSize="14" TextAlignment="Right" CaretBrush="White"
+                                <TextBox x:Name="MinutesInput" Text="25" Width="54" Background="Transparent" Foreground="White"
+                                         BorderThickness="0" FontSize="15" FontWeight="SemiBold" TextAlignment="Right" CaretBrush="White"
+                                         Typography.NumeralAlignment="Tabular" AutomationProperties.Name="Focus duration in minutes"
                                          MaxLength="5" PreviewTextInput="MinutesInput_PreviewTextInput"
                                          LostFocus="MinutesInput_LostFocus" KeyDown="MinutesInput_KeyDown"/>
-                                <TextBlock x:Name="MinutesSuffix" Text=" mins" Foreground="White" FontSize="14"/>
+                                <TextBlock x:Name="MinutesSuffix" Text=" min" Foreground="{StaticResource MutedBrush}" FontSize="13.5" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Border>
-                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                            <Button Content="&#xE70E;" FontFamily="Segoe MDL2 Assets" Click="MinutesUp_Click" Style="{StaticResource IconBtnStyle}" Height="18" FontSize="8"/>
-                            <Button Content="&#xE70D;" FontFamily="Segoe MDL2 Assets" Click="MinutesDown_Click" Style="{StaticResource IconBtnStyle}" Height="18" FontSize="8"/>
+                        <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
+                            <Button Content="&#xE70E;" FontFamily="Segoe MDL2 Assets" Click="MinutesUp_Click"
+                                    ToolTip="Increase 5 minutes" AutomationProperties.Name="Increase 5 minutes"
+                                    Style="{StaticResource IconBtnStyle}" Height="19" FontSize="8.5"/>
+                            <Button Content="&#xE70D;" FontFamily="Segoe MDL2 Assets" Click="MinutesDown_Click"
+                                    ToolTip="Decrease 5 minutes" AutomationProperties.Name="Decrease 5 minutes"
+                                    Style="{StaticResource IconBtnStyle}" Height="19" FontSize="8.5"/>
                         </StackPanel>
                     </Grid>
 
-                    <Button x:Name="PlayBtn" Content="&#xE768;" FontFamily="Segoe MDL2 Assets" Click="PlayBtn_Click" Style="{StaticResource PrimaryBtnStyle}"
-                            Width="140" Height="40" FontSize="16"/>
+                    <Button x:Name="PlayBtn" Content="&#xE768;" FontFamily="Segoe MDL2 Assets" Click="PlayBtn_Click"
+                            ToolTip="Start focus session" AutomationProperties.Name="Start or pause focus session"
+                            Style="{StaticResource PrimaryBtnStyle}" Width="140" Height="40" FontSize="16"/>
                 </StackPanel>
             </Grid>
 
@@ -110,7 +132,7 @@
                         <TextBlock Text="TIME TARGETS" Foreground="#7FA8FF" FontSize="10.5" FontWeight="Bold"/>
                         <TextBlock x:Name="SummaryLabelText" Text="Time targets" Foreground="{StaticResource MutedBrush}" FontSize="9.5" Margin="0,1,0,0"/>
                     </StackPanel>
-                    <Button Grid.Column="1" Content="&#xE710;" ToolTip="Add new time target" Click="AddBudget_Click"
+                    <Button Grid.Column="1" Content="&#xE710;" ToolTip="Add time target" AutomationProperties.Name="Add time target" Click="AddBudget_Click"
                             Style="{StaticResource IconBtnStyle}" Foreground="White"/>
                 </Grid>
 

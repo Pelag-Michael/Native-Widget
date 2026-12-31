@@ -239,7 +239,7 @@ public partial class HoverAiWindow : Window
             else ShowStatus("Clipboard has no text or image.");
         }
         catch (System.Runtime.InteropServices.ExternalException)
-        { ShowStatus("Clipboard is busy. Tap again."); }
+        { ShowStatus("Clipboard is busy. Try again."); }
     }
 
     internal void ShowStatus(string text)
@@ -255,7 +255,7 @@ public partial class HoverAiWindow : Window
     internal void ShowDemoResponse()
     {
         ResponseLabel.Text = "DEMO \u00B7 sample response";
-        AnswerText.Text = "M\u00ECnh \u0111\u1EC1 xu\u1EA5t c\u00E1ch n\u00E0y\n\nChia c\u00F4ng vi\u1EC7c th\u00E0nh 3 b\u01B0\u1EDBc nh\u1ECF:\n\n1. Ki\u1EC3m tra k\u1EBFt qu\u1EA3 hi\u1EC7n t\u1EA1i.\n2. Thay \u0111\u1ED5i t\u1EEBng ph\u1EA7n m\u1ED9t.\n3. So s\u00E1nh tr\u01B0\u1EDBc v\u00E0 sau khi s\u1EEDa.\n\n\u0110\u00E2y l\u00E0 c\u00E2u tr\u1EA3 l\u1EDDi m\u1EABu \u0111\u1EC3 xem giao di\u1EC7n, ch\u01B0a g\u1EEDi y\u00EAu c\u1EA7u t\u1EDBi AI.";
+        AnswerText.Text = "Suggested approach\n\nBreak the change into three focused steps:\n\n1. Verify the current baseline.\n2. Apply one isolated adjustment at a time.\n3. Compare before and after results.\n\nThis is a local layout preview \u2014 no request was sent to AI.";
         _responseText = AnswerText.Text;
         CopyResponseButton.IsEnabled = true;
         _showingResponse = true;
@@ -340,7 +340,7 @@ public partial class HoverAiWindow : Window
     {
         if (_responseText.Length == 0) return;
         try { Clipboard.SetText(_responseText); }
-        catch (System.Runtime.InteropServices.ExternalException) { AppearanceError.Text = "Clipboard is busy. Tap again."; }
+        catch (System.Runtime.InteropServices.ExternalException) { AppearanceError.Text = "Clipboard is busy. Try again."; }
     }
     private void Capture_Changed(object sender, RoutedEventArgs e)
     {
@@ -349,7 +349,7 @@ public partial class HoverAiWindow : Window
         { _config.HoverAiCaptureRegionEnabled = false; SavePreferences(); return; }
         if (!int.TryParse(CaptureX.Text, out var x) || !int.TryParse(CaptureY.Text, out var y) ||
             !int.TryParse(CaptureWidth.Text, out var w) || !int.TryParse(CaptureHeight.Text, out var h) || w < 8 || h < 8 || w > 32000 || h > 32000)
-        { AppearanceError.Text = "Enter X, Y and a size of at least 8 ? 8 pixels."; return; }
+        { AppearanceError.Text = "Enter X, Y, and a size of at least 8 \u00D7 8 pixels."; return; }
         _config.HoverAiCaptureRegionEnabled = CaptureRegionCheck.IsChecked == true;
         _config.HoverAiCaptureX = x; _config.HoverAiCaptureY = y;
         _config.HoverAiCaptureWidth = w; _config.HoverAiCaptureHeight = h;

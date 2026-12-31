@@ -19,7 +19,7 @@ public class AppConfig
     public bool NotionSyncEnabled { get; set; }
 
     public string TranslationSourceLanguage { get; set; } = "auto";
-    public string TranslationTargetLanguage { get; set; } = "vi";
+    public string TranslationTargetLanguage { get; set; } = "en";
     public bool TranslationSelectionTrackingEnabled { get; set; } = true;
     public bool RestoreWindowSessionEnabled { get; set; }
     public bool InvisibleHoverEnabled { get; set; }
@@ -61,7 +61,7 @@ public class AppConfig
     public double HoverAiResponseHeight { get; set; } = 240;
     public double? HoverAiStatusOpacity { get; set; }
     public double? HoverAiResponseOpacity { get; set; }
-    public const string DefaultHoverAiSystemPrompt = "Tr\u1EA3 l\u1EDDi ng\u1EAFn g\u1ECDn, \u0111i th\u1EB3ng v\u00E0o \u00FD ch\u00EDnh. M\u1EB7c \u0111\u1ECBnh t\u1ED1i \u0111a 1-3 c\u00E2u. Kh\u00F4ng m\u1EDF \u0111\u1EA7u x\u00E3 giao, kh\u00F4ng l\u1EB7p l\u1EA1i c\u00E2u h\u1ECFi. Ch\u1EC9 gi\u1EA3i th\u00EDch d\u00E0i khi t\u00F4i y\u00EAu c\u1EA7u.";
+    public const string DefaultHoverAiSystemPrompt = "Answer concisely and go straight to the point in 1\u20133 sentences by default. Skip pleasantries and do not repeat the question. Elaborate only when asked.";
     public string HoverAiSystemPrompt { get; set; } = DefaultHoverAiSystemPrompt;
     public string HoverAiCodexModel { get; set; } = "";
     public string HoverAiCodexEffort { get; set; } = "low";
@@ -69,7 +69,7 @@ public class AppConfig
     public string HoverAiSelectedPromptPresetId { get; set; } = "question-format";
     public List<HoverAiPromptPreset> HoverAiPromptPresets { get; set; } = HoverAiPromptPreset.Defaults();
     public bool HoverAiScreenshotAutoSend { get; set; }
-    public string HoverAiScreenshotPrompt { get; set; } = "\u0110\u1ECDc \u1EA3nh v\u00E0 tr\u1EA3 l\u1EDDi ng\u1EAFn g\u1ECDn b\u1EB1ng ti\u1EBFng Vi\u1EC7t.";
+    public string HoverAiScreenshotPrompt { get; set; } = "Read this screenshot and answer concisely.";
     public bool HoverAiQuicker { get; set; }
     public bool HoverAiCompactBar { get; set; }
     public double? HoverAiShortcutsLeft { get; set; }

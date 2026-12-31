@@ -69,8 +69,8 @@ public partial class HoverAiWindow
     private void PromptPresetNew_Click(object sender, RoutedEventArgs e)
     {
         var index = 1;
-        while (_config.HoverAiPromptPresets.Any(p => p.Name == $"Prompt mới {index}")) index++;
-        var preset = new HoverAiPromptPreset { Name = $"Prompt mới {index}" };
+        while (_config.HoverAiPromptPresets.Any(p => p.Name == $"New preset {index}")) index++;
+        var preset = new HoverAiPromptPreset { Name = $"New preset {index}" };
         _config.HoverAiPromptPresets.Add(preset);
         SelectPromptPreset(preset); PersistPromptPresets();
     }
@@ -109,7 +109,7 @@ public partial class HoverAiWindow
     private static string ApplyPromptPreset(string text, string? preset)
     {
         if (string.IsNullOrWhiteSpace(preset)) return text;
-        return "Áp dụng hướng dẫn sau chỉ cho câu trả lời của lượt này:\n" + preset
-            + "\n\nNội dung cần xử lý (ảnh đính kèm nếu có):\n" + text;
+        return "Apply the following instructions to this reply only:\n" + preset
+            + "\n\nInput to process (with attached images if any):\n" + text;
     }
 }

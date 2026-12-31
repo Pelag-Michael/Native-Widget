@@ -19,7 +19,7 @@
             <Grid Grid.Row="0" Margin="0,0,0,10">
                 <TextBlock x:Name="LanguagePairText" Foreground="#7FA8FF" FontSize="11" FontWeight="Bold" VerticalAlignment="Center"/>
                 <Button Content="&#xE711;" FontFamily="Segoe MDL2 Assets" HorizontalAlignment="Right"
-                        ToolTip="Close" Click="Close_Click" Style="{StaticResource IconBtnStyle}"/>
+                        ToolTip="Close" AutomationProperties.Name="Close translation popup" Click="Close_Click" Style="{StaticResource IconBtnStyle}"/>
             </Grid>
 
             <StackPanel Grid.Row="1">

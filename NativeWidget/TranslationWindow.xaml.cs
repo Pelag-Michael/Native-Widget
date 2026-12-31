@@ -13,7 +13,8 @@ namespace NativeWidget;
 public partial class TranslationWindow : Window
 {
     private const string DirectInputSourceApp = "Direct input";
-    private const string LegacyDirectInputSourceApp = "Nhập trực tiếp";
+    // Legacy saved-data identifier mapped transparently to DirectInputSourceApp.
+    private const string LegacyDirectInputSourceApp = "\u004E\u0068\u1EAD\u0070 \u0074\u0072\u1EF1\u0063 \u0074\u0069\u1EBF\u0070";
 
     private readonly AppConfig _config;
     private readonly GlobalSelectionService _selectionService;
@@ -43,7 +44,7 @@ public partial class TranslationWindow : Window
         SourceLanguageSelect.SelectedItem = TranslationLanguages.All.FirstOrDefault(language => language.Code == _config.TranslationSourceLanguage)
                                             ?? TranslationLanguages.All[0];
         TargetLanguageSelect.SelectedItem = TranslationLanguages.All.FirstOrDefault(language => language.Code == _config.TranslationTargetLanguage && language.Code != "auto")
-                                            ?? TranslationLanguages.All.First(language => language.Code == "vi");
+                                            ?? TranslationLanguages.All.First(language => language.Code == "en");
         TrackingCheck.IsChecked = _config.TranslationSelectionTrackingEnabled;
         _initializing = false;
 
@@ -547,8 +548,10 @@ public partial class TranslationWindow : Window
 
         var actions = new StackPanel { Orientation = Orientation.Horizontal, Opacity = 0.48, VerticalAlignment = VerticalAlignment.Center };
         var copy = new Button { Content = "\uE8C8", FontFamily = new FontFamily("Segoe MDL2 Assets"), ToolTip = "Copy translation", Style = (Style)FindResource("IconBtnStyle"), Width = 24, Height = 24 };
+        System.Windows.Automation.AutomationProperties.SetName(copy, "Copy translation");
         copy.Click += (_, e) => { Clipboard.SetText(item.TranslatedText); e.Handled = true; };
         var tagButton = new Button { Content = "\uE8EC", FontFamily = new FontFamily("Segoe MDL2 Assets"), ToolTip = "Tag vocabulary entry", Style = (Style)FindResource("IconBtnStyle"), Width = 24, Height = 24 };
+        System.Windows.Automation.AutomationProperties.SetName(tagButton, "Tag vocabulary entry");
         tagButton.Click += (_, e) =>
         {
             _interactionDepth++;
@@ -560,6 +563,7 @@ public partial class TranslationWindow : Window
             ScheduleCollapseIfIdle();
         };
         var delete = new Button { Content = "\uE74D", FontFamily = new FontFamily("Segoe MDL2 Assets"), ToolTip = "Remove from vocabulary", Style = (Style)FindResource("IconBtnStyle"), Width = 24, Height = 24 };
+        System.Windows.Automation.AutomationProperties.SetName(delete, "Remove from vocabulary");
         delete.Click += (_, e) => { VocabularyService.Delete(item.Id); RenderVocabulary(); e.Handled = true; };
         actions.Children.Add(copy);
         actions.Children.Add(tagButton);

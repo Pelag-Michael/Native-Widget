@@ -168,6 +168,7 @@ public partial class FocusWindow : Window
                 ToolTip = budget.IsRunning ? "Pause tracking" : "Start tracking",
             };
             var capturedBudget = budget;
+            System.Windows.Automation.AutomationProperties.SetName(playBtn, budget.IsRunning ? "Pause tracking" : "Start tracking");
             playBtn.Click += (_, _) => ToggleBudgetRunning(capturedBudget);
             Grid.SetColumn(playBtn, 0);
             topGrid.Children.Add(playBtn);
@@ -201,12 +202,17 @@ public partial class FocusWindow : Window
             // Logged / Target time
             var timeText = new TextBlock
             {
-                Text = $"{budget.FormattedLoggedTime} / {budget.FormattedTargetTime}" + (budget.ProgressFraction >= 1.0 ? " ✓" : ""),
+                Text = $"{budget.FormattedLoggedTime} / {budget.FormattedTargetTime}",
                 Foreground = budget.ProgressFraction >= 1.0 ? successBrush : mutedBrush,
                 FontSize = 11,
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(6, 0, 4, 0),
             };
+            if (budget.ProgressFraction >= 1.0)
+            {
+                timeText.Inlines.Add(new System.Windows.Documents.Run("  \uE73E") { FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 10 });
+            }
+            System.Windows.Documents.Typography.SetNumeralAlignment(timeText, FontNumeralAlignment.Tabular);
             Grid.SetColumn(timeText, 2);
             topGrid.Children.Add(timeText);
 
@@ -221,6 +227,7 @@ public partial class FocusWindow : Window
                 Height = 20,
                 ToolTip = "Options",
             };
+            System.Windows.Automation.AutomationProperties.SetName(menuBtn, "Target options");
             menuBtn.Click += (s, _) => ShowBudgetMenu(capturedBudget, s as Button);
             Grid.SetColumn(menuBtn, 3);
             topGrid.Children.Add(menuBtn);
@@ -252,6 +259,7 @@ public partial class FocusWindow : Window
                 Margin = new Thickness(6, 0, 0, 0),
                 VerticalAlignment = VerticalAlignment.Center,
             };
+            System.Windows.Documents.Typography.SetNumeralAlignment(pctText, FontNumeralAlignment.Tabular);
             Grid.SetColumn(pctText, 1);
             progressGrid.Children.Add(pctText);
 
@@ -415,6 +423,7 @@ public partial class FocusWindow : Window
         {
             _running = false;
             PlayBtn.Content = "\uE768";
+            PlayBtn.ToolTip = "Start focus session";
             // Do not stop timer if a budget is active
             if (!_budgetStore.Items.Any(b => b.IsRunning))
             {
@@ -431,6 +440,7 @@ public partial class FocusWindow : Window
             MinutesSuffix.Visibility = Visibility.Collapsed;
             if (!_timer.IsEnabled) _timer.Start();
             PlayBtn.Content = "\uE769";
+            PlayBtn.ToolTip = "Pause focus session";
         }
     }
 
@@ -451,6 +461,7 @@ public partial class FocusWindow : Window
                 MinutesSuffix.Visibility = Visibility.Visible;
                 MinutesInput.Text = _minutes.ToString();
                 PlayBtn.Content = "\uE768";
+            PlayBtn.ToolTip = "Start focus session";
 
                 if (!_budgetStore.Items.Any(b => b.IsRunning))
                 {
@@ -476,7 +487,10 @@ public partial class FocusWindow : Window
                 if (_budgetCardViews.TryGetValue(b.Id, out var views))
                 {
                     var isCompleted = b.ProgressFraction >= 1.0;
-                    views.TimeText.Text = $"{b.FormattedLoggedTime} / {b.FormattedTargetTime}" + (isCompleted ? " ✓" : "");
+                    views.TimeText.Inlines.Clear();
+                    views.TimeText.Inlines.Add(new System.Windows.Documents.Run($"{b.FormattedLoggedTime} / {b.FormattedTargetTime}"));
+                    if (isCompleted)
+                        views.TimeText.Inlines.Add(new System.Windows.Documents.Run("  \uE73E") { FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 10 });
                     views.Bar.Value = b.ProgressPercent;
                     views.PctText.Text = $"{b.ProgressPercent}%";
 

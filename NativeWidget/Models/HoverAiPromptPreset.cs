@@ -5,7 +5,7 @@ namespace NativeWidget.Models;
 public sealed class HoverAiPromptPreset : INotifyPropertyChanged
 {
     public string Id { get; set; } = Guid.NewGuid().ToString("N");
-    private string _name = "Prompt mới";
+    private string _name = "New preset";
     public string Name
     {
         get => _name;
@@ -16,19 +16,19 @@ public sealed class HoverAiPromptPreset : INotifyPropertyChanged
 
     internal static List<HoverAiPromptPreset> Defaults() => new()
     {
-        new() { Id = "question-format", Name = "Theo dạng câu hỏi", Prompt = """
-            Nhận diện dạng câu hỏi từ nội dung và ảnh, trả lời ngắn bằng Markdown.
-            Mỗi câu ghi rõ số câu, loại và kết quả. Nếu không thấy số câu, ghi Ảnh 1/Ảnh 2 theo thứ tự đính kèm.
-            - Chọn một: số câu — nhãn lựa chọn + nội dung lựa chọn.
-            - Chọn nhiều: ghi rõ chọn bao nhiêu; liệt kê nhãn + nội dung của từng lựa chọn.
-            - Không có nhãn A/B/C thật trong ảnh: dùng thứ tự lựa chọn và nội dung; không tự gán nhãn chữ.
-            - Điền từ/dropdown: ghi từng ô và từ/cụm từ chính xác. Chọn từ trong đoạn: trích đúng từ và vị trí/ngữ cảnh ngắn.
-            - Đúng/sai: ghi kết quả và lý do ngắn. Ghép cặp: mỗi cặp một dòng. Sắp xếp: dùng chuỗi mũi tên. Phân loại: nhóm → các mục.
-            - Số/công thức: giữ đơn vị, dấu và độ làm tròn yêu cầu. Tự luận: trả lời theo giới hạn từ.
-            Kiểm tra từ KHÔNG/NGOẠI TRỪ, phân biệt chọn một với chọn nhiều và không trộn các câu của nhiều ảnh.
-            Khi thiếu ảnh, lựa chọn, đoạn đọc hoặc dữ kiện: ghi “Thiếu dữ kiện” và nói rõ cần bổ sung gì; không đoán chắc chắn.
-            Không dùng mã màu hay nhịp nháy. Chỉ giải thích thêm khi cần để tránh hiểu nhầm.
+        new() { Id = "question-format", Name = "Question format", Prompt = """
+            Identify each question format from the text and attached images, and answer concisely in Markdown.
+            State the question number, type, and answer for each item. If unnumbered, label attachments as Image 1, Image 2 in order.
+            - Single choice: question number — option label + option text.
+            - Multiple choice: state how many to select; list each option label + text.
+            - No visible A/B/C labels: refer to option order and exact text without inventing letter labels.
+            - Fill-in / dropdown: list each blank with the exact word or phrase. Word-in-passage: quote the exact word and brief context.
+            - True / false: state the verdict and a brief reason. Matching: one pair per line. Ordering: sequence joined by arrows. Grouping: category → items.
+            - Numeric / formula: preserve required units, signs, and rounding. Short essay: follow any stated word limit.
+            Watch for NOT / EXCEPT qualifiers, distinguish single vs. multiple choice, and keep questions separated across images.
+            If an image, option list, passage, or fact is missing, write "Missing context" and specify what is needed rather than guessing.
+            Add extra explanation only when needed to prevent ambiguity.
             """ },
-        new() { Id = "brief", Name = "Ngắn gọn", Prompt = "Trả lời thẳng ý chính bằng tiếng Việt, tối đa 1–3 câu. Dùng Markdown nếu hữu ích. Nếu thiếu dữ kiện, hỏi đúng phần còn thiếu." }
+        new() { Id = "brief", Name = "Brief", Prompt = "Answer directly in 1–3 concise sentences. Use Markdown only when helpful. If key context is missing, ask solely for what is needed." }
     };
 }

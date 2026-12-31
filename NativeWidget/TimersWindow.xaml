@@ -28,7 +28,7 @@
                     <TextBlock Text="Timers" Foreground="White" FontSize="13" FontWeight="SemiBold"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <Button x:Name="AddToggleBtn" Content="&#xE710;" ToolTip="New timer" Click="AddToggle_Click" Style="{StaticResource IconBtnStyle}"/>
+                    <Button x:Name="AddToggleBtn" Content="&#xE710;" ToolTip="New timer" AutomationProperties.Name="New timer" Click="AddToggle_Click" Style="{StaticResource IconBtnStyle}"/>
                     <local:WidgetHeaderControls x:Name="HeaderControls"/>
                 </StackPanel>
             </Grid>
@@ -41,9 +41,9 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBox x:Name="TitleInput" Style="{StaticResource InputStyle}"/>
+                        <TextBox x:Name="TitleInput" Style="{StaticResource InputStyle}" ToolTip="Timer title"/>
                         <Button x:Name="ModeBtn" Grid.Column="1" Content="&#xE787;" FontFamily="Segoe MDL2 Assets"
-                                ToolTip="Switch to a specific date/time" Margin="4,0,0,0"
+                                ToolTip="Switch to exact date and time" AutomationProperties.Name="Switch timer input mode" Margin="4,0,0,0"
                                 Click="ToggleMode_Click" Style="{StaticResource SecondaryBtnStyle}" Width="38"/>
                     </Grid>
 
@@ -57,12 +57,13 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <TextBox x:Name="DaysInput" Grid.Column="0" Style="{StaticResource InputStyle}" Margin="0,0,4,0"
-                                     Text="0" TextAlignment="Center" PreviewTextInput="Digits_PreviewTextInput" ToolTip="Days"/>
+                                     Text="0" TextAlignment="Center" Typography.NumeralAlignment="Tabular" PreviewTextInput="Digits_PreviewTextInput" ToolTip="Days"/>
                             <TextBox x:Name="HoursInput" Grid.Column="1" Style="{StaticResource InputStyle}" Margin="0,0,4,0"
-                                     Text="0" TextAlignment="Center" PreviewTextInput="Digits_PreviewTextInput" ToolTip="Hours"/>
+                                     Text="0" TextAlignment="Center" Typography.NumeralAlignment="Tabular" PreviewTextInput="Digits_PreviewTextInput" ToolTip="Hours"/>
                             <TextBox x:Name="MinsInput" Grid.Column="2" Style="{StaticResource InputStyle}" Margin="0,0,4,0"
-                                     Text="30" TextAlignment="Center" PreviewTextInput="Digits_PreviewTextInput" ToolTip="Minutes"/>
+                                     Text="30" TextAlignment="Center" Typography.NumeralAlignment="Tabular" PreviewTextInput="Digits_PreviewTextInput" ToolTip="Minutes"/>
                             <Button Grid.Column="3" Content="&#xE710;" FontFamily="Segoe MDL2 Assets" Padding="12,7"
+                                    ToolTip="Start timer" AutomationProperties.Name="Start timer"
                                     Click="AddTimer_Click" Style="{StaticResource PrimaryBtnStyle}"/>
                         </Grid>
                         <TextBlock Text="days · hours · minutes" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,5,0,0" HorizontalAlignment="Center"/>
@@ -84,8 +85,9 @@
                             </Grid.ColumnDefinitions>
                             <DatePicker x:Name="DeadlineDate" Grid.Column="0" Margin="0,0,4,0"/>
                             <TextBox x:Name="DeadlineTime" Grid.Column="1" Style="{StaticResource InputStyle}" Margin="0,0,4,0"
-                                     Text="23:59" Width="60" TextAlignment="Center" ToolTip="Time (HH:mm)"/>
+                                     Text="23:59" Width="62" TextAlignment="Center" Typography.NumeralAlignment="Tabular" ToolTip="Time (HH:mm)"/>
                             <Button Grid.Column="2" Content="&#xE710;" FontFamily="Segoe MDL2 Assets" Padding="12,7"
+                                    ToolTip="Start timer" AutomationProperties.Name="Start timer"
                                     Click="AddTimer_Click" Style="{StaticResource PrimaryBtnStyle}"/>
                         </Grid>
                         <TextBlock Text="counts down to this exact time" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,5,0,0" HorizontalAlignment="Center"/>
@@ -94,7 +96,7 @@
             </Border>
 
             <Grid Grid.Row="2">
-                <TextBlock x:Name="EmptyHint" Text="No timers yet. Tap + in the top corner." Foreground="{StaticResource MutedBrush}"
+                <TextBlock x:Name="EmptyHint" Text="No active timers. Click + to start one." Foreground="{StaticResource MutedBrush}"
                            FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
                 <ListBox x:Name="TimersList" Background="Transparent" BorderThickness="0"
                          ScrollViewer.CanContentScroll="False"

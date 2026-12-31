@@ -75,10 +75,15 @@ public partial class LabelsWindow : Window
         }
     }
 
-    private Button MakeIcon(string glyph, string tooltip) => new()
+    private Button MakeIcon(string glyph, string tooltip)
     {
-        Content = glyph, ToolTip = tooltip, Style = (Style)FindResource("IconBtnStyle"), Width = 24, Height = 24, FontSize = 10,
-    };
+        var btn = new Button
+        {
+            Content = glyph, ToolTip = tooltip, Style = (Style)FindResource("IconBtnStyle"), Width = 24, Height = 24, FontSize = 10,
+        };
+        System.Windows.Automation.AutomationProperties.SetName(btn, tooltip);
+        return btn;
+    }
 
     private void AddLabel_Click(object sender, RoutedEventArgs e)
     {

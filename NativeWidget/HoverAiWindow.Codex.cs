@@ -72,7 +72,7 @@ public partial class HoverAiWindow
         _modelsLoading = true;
         var generation = _codexGeneration;
         LoadModelsButton.IsEnabled = false;
-        CodexStatus.Text = "Đang tải danh sách model…";
+        CodexStatus.Text = "Loading models\u2026";
         try
         {
             using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
@@ -81,10 +81,10 @@ public partial class HoverAiWindow
             var selected = CodexModelPicker.Text; // Keep edits made while the request was loading.
             CodexModelPicker.ItemsSource = models.Select(model => model.Id).ToArray();
             CodexModelPicker.Text = selected;
-            CodexStatus.Text = models.Count == 0 ? "Chưa có model. Thử tải lại hoặc nhập tên model."
-                : "Mặc định: " + (models.FirstOrDefault(m => m.IsDefault)?.Id ?? "Codex");
+            CodexStatus.Text = models.Count == 0 ? "No models returned. Reload or enter a model ID."
+                : "Default: " + (models.FirstOrDefault(m => m.IsDefault)?.Id ?? "Codex");
         }
-        catch (OperationCanceledException) { if (!_codexClosing && generation == _codexGeneration) CodexStatus.Text = "Tải model quá lâu. Bấm Load models để thử lại."; }
+        catch (OperationCanceledException) { if (!_codexClosing && generation == _codexGeneration) CodexStatus.Text = "Model list timed out. Click Load models to retry."; }
         catch (Exception ex) { if (!_codexClosing && generation == _codexGeneration) CodexStatus.Text = ex.Message; }
         finally { _modelsLoading = false; if (!_codexClosing) LoadModelsButton.IsEnabled = true; }
     }
@@ -104,6 +104,7 @@ public partial class HoverAiWindow
         var buffer = "";
         var finished = false;
         SendButton.Content = "\u25A0";
+        SendButton.ToolTip = "Stop generation";
         CodexStatus.Text = "Connecting...";
         _responseText = ""; CopyResponseButton.IsEnabled = false;
         AnswerText.Text = "Thinking..."; ResponseLabel.Text = "Codex"; _showingResponse = true;
@@ -157,6 +158,7 @@ public partial class HoverAiWindow
             if (!_codexClosing)
             {
                 SendButton.Content = "\u2191";
+                SendButton.ToolTip = "Send draft (Ctrl+Right)";
                 RefreshFloatingPanels();
                 HoverAiSubmission? queued = null;
                 while (_queuedSubmissions.Count > 0 && queued == null) queued = PrepareQueuedSubmission(_queuedSubmissions.Dequeue());

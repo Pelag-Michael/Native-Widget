@@ -16,23 +16,23 @@ public sealed class WidgetShortcutsView : UserControl
         var list = new StackPanel(); Content = list;
         var entries = new (string Key, string Action)[]
         {
-            ("Ctrl + Alt + /", "Giữ để xem phím tắt"),
-            ("Ctrl + Alt + C", "Mở setting AI"),
-            ("Ctrl + Alt + \u2190", "Tìm vị trí widget"),
-            ("Ctrl + rê", "Di chuyển icon compact"),
-            ("Ctrl + \u2190", "Copy; Quicker sẽ gửi luôn"),
-            ("Ctrl + ,", "Chụp ảnh"),
-            ("Ctrl + \u2191", "Session mới"),
-            ("Ctrl + \u2193", "Paste chữ / ảnh"),
-            ("Ctrl + \u2192", "Gửi AI"),
-            ("Ctrl + Alt + \u2193", "Xóa input"),
-            ("Ctrl + Enter", "Gửi trong ô nhập"),
-            ("Ctrl + V", "Paste vào input"),
-            ("Enter", "Xuống dòng"),
-            ("Esc", "Ẩn AI, thoát sửa layout"),
-            ("Shift + kéo góc", "Di chuyển panel"),
-            ("Kéo góc", "Đổi kích thước"),
-            ("Hover 1.5s", "Mở thanh / chạy nút"),
+            ("Ctrl + Alt + /", "Hold to view shortcuts"),
+            ("Ctrl + Alt + C", "Open Quick AI settings"),
+            ("Ctrl + Alt + \u2190", "Locate widget anchor"),
+            ("Ctrl + move", "Move compact icon"),
+            ("Ctrl + \u2190", "Copy selection (sends with Quicker)"),
+            ("Ctrl + ,", "Capture screenshot"),
+            ("Ctrl + \u2191", "New AI session"),
+            ("Ctrl + \u2193", "Paste text or image"),
+            ("Ctrl + \u2192", "Send to AI"),
+            ("Ctrl + Alt + \u2193", "Clear input draft"),
+            ("Ctrl + Enter", "Send from input box"),
+            ("Ctrl + V", "Paste into input"),
+            ("Enter", "Insert new line"),
+            ("Esc", "Hide AI / exit layout edit"),
+            ("Shift + drag corner", "Move floating panel"),
+            ("Drag corner", "Resize floating panel"),
+            ("Hover 1.5s", "Reveal bar / trigger button"),
             ("Ctrl + Alt + F", "Find original launcher (Invisible hover off)"),
             ("Ctrl + Alt + R", "Open daily routine"),
             ("Ctrl + Alt + K", "Open workspace / folder search"),
@@ -44,7 +44,7 @@ public sealed class WidgetShortcutsView : UserControl
         var visibleEntries = QuickAiOnly ? entries.TakeWhile(entry => entry.Key != "Ctrl + Alt + F") : entries.AsEnumerable();
         foreach (var (key, action) in visibleEntries)
         {
-            var row = new Grid(); row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(103) }); row.ColumnDefinitions.Add(new ColumnDefinition());
+            var row = new Grid(); row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(108) }); row.ColumnDefinitions.Add(new ColumnDefinition());
             var keys = new TextBlock { Text = key, FontSize = ShortcutFontSize, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0,0,7,0) };
             var description = new TextBlock { Text = action, FontSize = ShortcutFontSize, TextWrapping = TextWrapping.Wrap, Opacity = .8 };
             Grid.SetColumn(description,1); row.Children.Add(keys); row.Children.Add(description);

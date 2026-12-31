@@ -28,12 +28,12 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="&#xE787;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="White" Margin="0,0,8,0"/>
                     <TextBlock Text="Calendar" Foreground="White" FontSize="13" FontWeight="SemiBold"/>
-                    <TextBlock x:Name="CalendarStatus" Text="Not connected" Foreground="{StaticResource MutedBrush}" FontSize="10.5" Margin="8,1,0,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="CalendarStatus" Text="Not connected" Foreground="{StaticResource MutedBrush}" FontSize="10.5" Typography.NumeralAlignment="Tabular" Margin="8,1,0,0" VerticalAlignment="Center"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <Button x:Name="AddEventBtn" Content="&#xE710;" ToolTip="New event" Click="AddEvent_Click" Style="{StaticResource IconBtnStyle}" Visibility="Collapsed"/>
-                    <Button x:Name="RefreshBtn" Content="&#xE72C;" ToolTip="Refresh calendar" Click="RefreshBtn_Click" Style="{StaticResource IconBtnStyle}" Visibility="Collapsed"/>
-                    <Button x:Name="GoogleDisconnectBtn" Content="&#xE711;" ToolTip="Disconnect Google" Click="GoogleDisconnectBtn_Click" Style="{StaticResource IconBtnStyle}" Visibility="Collapsed"/>
+                    <Button x:Name="AddEventBtn" Content="&#xE710;" ToolTip="New event" AutomationProperties.Name="New event" Click="AddEvent_Click" Style="{StaticResource IconBtnStyle}" Visibility="Collapsed"/>
+                    <Button x:Name="RefreshBtn" Content="&#xE72C;" ToolTip="Refresh calendar" AutomationProperties.Name="Refresh calendar" Click="RefreshBtn_Click" Style="{StaticResource IconBtnStyle}" Visibility="Collapsed"/>
+                    <Button x:Name="GoogleDisconnectBtn" Content="&#xE711;" ToolTip="Disconnect Google" AutomationProperties.Name="Disconnect Google" Click="GoogleDisconnectBtn_Click" Style="{StaticResource IconBtnStyle}" Visibility="Collapsed"/>
                     <local:WidgetHeaderControls x:Name="HeaderControls"/>
                 </StackPanel>
             </Grid>

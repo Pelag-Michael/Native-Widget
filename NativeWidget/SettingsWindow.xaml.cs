@@ -93,7 +93,7 @@ public partial class SettingsWindow : Window
             NotionDatabaseIdInput.Text = _config.NotionDatabaseId;
             Diag("Save() returned OK");
             UpdateConnectionBadges();
-            SettingsStatus.Text = "Saved. Open the Calendar widget and connect if Google is not working yet.";
+            SettingsStatus.Text = "Settings saved. Connect Google from the Calendar widget if needed.";
         }
         catch (Exception ex)
         {
@@ -132,7 +132,7 @@ public partial class SettingsWindow : Window
         GoogleCalendarService.Disconnect();
         await _onCalendarChanged();
         UpdateConnectionBadges();
-        SettingsStatus.Text = "Logged out of Google Calendar.";
+        SettingsStatus.Text = "Disconnected from Google Calendar.";
     }
 
     private void UpdateConnectionBadges()

@@ -73,7 +73,7 @@ public partial class MainWindow
             _anchorFrame.Content = null;
             _anchorIcon = new System.Windows.Controls.TextBlock
             {
-                Text = "\u22EF", HorizontalAlignment = HorizontalAlignment.Center,
+                Text = "\uE712", FontFamily = new System.Windows.Media.FontFamily("Segoe MDL2 Assets"), HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center, Visibility = Visibility.Collapsed,
             };
             var content = new System.Windows.Controls.Grid();

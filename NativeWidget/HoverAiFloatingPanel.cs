@@ -74,6 +74,8 @@ internal sealed class HoverAiFloatingPanel : Window
             Margin = new Thickness(0,0,status ? 0 : 18,0), Visibility = Visibility.Collapsed,
             Style = (Style)Application.Current.FindResource("SecondaryBtnStyle")
         };
+        SettingsButton.ToolTip = "Panel appearance";
+        System.Windows.Automation.AutomationProperties.SetName(SettingsButton, "Panel appearance");
         SettingsButton.Click += (_, _) => SettingsRequested?.Invoke();
         if (status) { _chrome.Child = _dot; _chrome.MouseLeftButtonDown += Drag; }
         else

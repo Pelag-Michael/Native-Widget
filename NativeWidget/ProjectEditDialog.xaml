@@ -18,7 +18,8 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBox x:Name="FolderInput" Style="{StaticResource InputStyle}" Margin="0,0,4,0"/>
-                <Button Grid.Column="1" Content="..." Padding="10,7" FontWeight="Bold"
+                <Button Grid.Column="1" Content="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="12.5" Padding="10,7"
+                        ToolTip="Browse folder" AutomationProperties.Name="Browse folder"
                         Click="Browse_Click" Style="{StaticResource SecondaryBtnStyle}"/>
             </Grid>
 

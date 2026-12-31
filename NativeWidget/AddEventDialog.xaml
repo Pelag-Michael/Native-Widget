@@ -13,7 +13,7 @@
             <TextBox x:Name="TimeInput" Style="{StaticResource InputStyle}" Text="09:00" Margin="0,0,0,8"/>
             <TextBlock Text="Notes" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,4"/>
             <TextBox x:Name="NoteInput" Style="{StaticResource InputStyle}" Height="54" AcceptsReturn="True"
-                     TextWrapping="Wrap" VerticalContentAlignment="Top" Margin="0,0,0,8"/>
+                     TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" Margin="0,0,0,8"/>
             <TextBlock Text="Repeat" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,4"/>
             <ComboBox x:Name="RepeatCombo" SelectedIndex="0">
                 <ComboBoxItem Content="Does not repeat"/>

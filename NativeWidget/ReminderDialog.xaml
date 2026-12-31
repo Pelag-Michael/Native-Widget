@@ -15,11 +15,11 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <TextBox x:Name="DaysInput" Grid.Column="0" Style="{StaticResource InputStyle}" Margin="0,0,4,0"
-                         Text="0" TextAlignment="Center" PreviewTextInput="Digits_PreviewTextInput" ToolTip="Days"/>
+                         Text="0" TextAlignment="Center" Typography.NumeralAlignment="Tabular" PreviewTextInput="Digits_PreviewTextInput" ToolTip="Days"/>
                 <TextBox x:Name="HoursInput" Grid.Column="1" Style="{StaticResource InputStyle}" Margin="0,0,4,0"
-                         Text="0" TextAlignment="Center" PreviewTextInput="Digits_PreviewTextInput" ToolTip="Hours"/>
+                         Text="0" TextAlignment="Center" Typography.NumeralAlignment="Tabular" PreviewTextInput="Digits_PreviewTextInput" ToolTip="Hours"/>
                 <TextBox x:Name="MinsInput" Grid.Column="2" Style="{StaticResource InputStyle}"
-                         Text="30" TextAlignment="Center" PreviewTextInput="Digits_PreviewTextInput" ToolTip="Minutes"/>
+                         Text="30" TextAlignment="Center" Typography.NumeralAlignment="Tabular" PreviewTextInput="Digits_PreviewTextInput" ToolTip="Minutes"/>
             </Grid>
             <TextBlock Text="days · hours · minutes from now" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="0,4,0,0" HorizontalAlignment="Center"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">

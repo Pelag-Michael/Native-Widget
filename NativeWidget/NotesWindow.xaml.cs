@@ -318,14 +318,15 @@ public partial class NotesWindow : Window
             }
             if (note.ReminderTimerId != null)
             {
-                text.Children.Add(new TextBlock
+                var reminderBadge = new TextBlock
                 {
-                    Text = "\uE916 Reminder active",
-                    FontFamily = new FontFamily("Segoe MDL2 Assets"),
                     FontSize = 10,
                     Foreground = (Brush)FindResource("AccentBrush"),
                     Margin = new Thickness(0, 4, 0, 0),
-                });
+                };
+                reminderBadge.Inlines.Add(new Run("\uE916") { FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 9.5 });
+                reminderBadge.Inlines.Add(new Run("  Reminder active"));
+                text.Children.Add(reminderBadge);
             }
 
             var colorBtn = new ColorTagButton { VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(6, 0, 0, 0) };
@@ -346,6 +347,7 @@ public partial class NotesWindow : Window
                 Foreground = ItemProjectTagsService.Get("note", note.Id) != null ? (Brush)FindResource("AccentBrush") : (Brush)FindResource("MutedBrush"),
             };
             var noteId = note.Id;
+            System.Windows.Automation.AutomationProperties.SetName(projectBtn, "Assign project");
             projectBtn.Click += (_, _) =>
             {
                 var picked = ProjectPickerDialog.Show(this, ItemProjectTagsService.Get("note", noteId));
@@ -388,6 +390,8 @@ public partial class NotesWindow : Window
                 Style = (Style)FindResource("IconBtnStyle"),
                 Foreground = note.ReminderTimerId != null ? (Brush)FindResource("AccentBrush") : (Brush)FindResource("MutedBrush"),
             };
+            System.Windows.Automation.AutomationProperties.SetName(labelBtn, "Assign labels");
+            System.Windows.Automation.AutomationProperties.SetName(reminderBtn, "Set reminder");
             var reminderTimerId = note.ReminderTimerId;
             var noteTitle = note.Title;
             reminderBtn.Click += (_, _) =>
@@ -401,7 +405,7 @@ public partial class NotesWindow : Window
                 }
                 else
                 {
-                    var timer = TimersService.Add($"📝 {noteTitle}", duration.Value);
+                    var timer = TimersService.Add($"Note: {noteTitle}", duration.Value);
                     NotesService.SetReminderTimerId(noteId, timer.Id);
                 }
                 RenderList();

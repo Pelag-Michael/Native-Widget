@@ -23,12 +23,12 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button x:Name="BackBtn" Content="&#xE72B;" Click="Back_Click" Style="{StaticResource IconBtnStyle}" Margin="-6,0,4,0" Visibility="Collapsed"/>
+                    <Button x:Name="BackBtn" Content="&#xE72B;" ToolTip="Back to notes" AutomationProperties.Name="Back to notes" Click="Back_Click" Style="{StaticResource IconBtnStyle}" Margin="-6,0,4,0" Visibility="Collapsed"/>
                     <TextBlock Text="&#xE70F;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="White" Margin="0,0,8,0"/>
                     <TextBlock Text="Notes" Foreground="White" FontSize="13" FontWeight="SemiBold"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <Button x:Name="NewNoteBtn" Content="&#xE710;" ToolTip="New note" Click="NewNote_Click" Style="{StaticResource IconBtnStyle}"/>
+                    <Button x:Name="NewNoteBtn" Content="&#xE710;" ToolTip="New note" AutomationProperties.Name="New note" Click="NewNote_Click" Style="{StaticResource IconBtnStyle}"/>
                     <local:WidgetHeaderControls x:Name="HeaderControls"/>
                 </StackPanel>
             </Grid>
@@ -97,22 +97,22 @@
                             <ComboBoxItem Content="18"/>
                             <ComboBoxItem Content="22"/>
                         </ComboBox>
-                        <Button x:Name="BoldBtn" Content="B" FontWeight="Bold" Click="Bold_Click" Style="{StaticResource IconBtnStyle}" FontFamily="Segoe UI" Width="24"/>
-                        <Button x:Name="ItalicBtn" Content="I" FontStyle="Italic" Click="Italic_Click" Style="{StaticResource IconBtnStyle}" FontFamily="Segoe UI" Width="24"/>
-                        <Button x:Name="StrikeBtn" Content="S" Click="Strike_Click" Style="{StaticResource IconBtnStyle}" FontFamily="Segoe UI" Width="24">
+                        <Button x:Name="BoldBtn" Content="B" FontWeight="Bold" ToolTip="Bold (Ctrl+B)" AutomationProperties.Name="Bold" Click="Bold_Click" Style="{StaticResource IconBtnStyle}" FontFamily="Segoe UI" Width="24"/>
+                        <Button x:Name="ItalicBtn" Content="I" FontStyle="Italic" ToolTip="Italic (Ctrl+I)" AutomationProperties.Name="Italic" Click="Italic_Click" Style="{StaticResource IconBtnStyle}" FontFamily="Segoe UI" Width="24"/>
+                        <Button x:Name="StrikeBtn" Content="S" ToolTip="Strikethrough" AutomationProperties.Name="Strikethrough" Click="Strike_Click" Style="{StaticResource IconBtnStyle}" FontFamily="Segoe UI" Width="24">
                             <Button.Resources>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="TextDecorations" Value="Strikethrough"/>
                                 </Style>
                             </Button.Resources>
                         </Button>
-                        <Button Content="H1" ToolTip="Heading (Ctrl+Alt+1)" Click="Heading1_Click" Style="{StaticResource IconBtnStyle}" FontFamily="Segoe UI" FontWeight="Bold" Width="28"/>
-                        <Button Content="H2" ToolTip="Subheading (Ctrl+Alt+2)" Click="Heading2_Click" Style="{StaticResource IconBtnStyle}" FontFamily="Segoe UI" FontWeight="Bold" Width="28"/>
-                        <Button Content="&#xE8FD;" ToolTip="Bullet list (Ctrl+Shift+8)" Click="BulletList_Click" Style="{StaticResource IconBtnStyle}" Width="26"/>
-                        <Button Content="&#xE8EF;" ToolTip="Numbered list (Ctrl+Shift+7)" Click="NumberList_Click" Style="{StaticResource IconBtnStyle}" Width="26"/>
-                        <Button Content="&#xE73A;" ToolTip="To-do (Ctrl+Shift+9)" Click="Todo_Click" Style="{StaticResource IconBtnStyle}" Width="26"/>
-                        <Button Content="&#xE90A;" ToolTip="Quote (Ctrl+Shift+Q)" Click="Quote_Click" Style="{StaticResource IconBtnStyle}" Width="26"/>
-                        <Button Content="&lt;/&gt;" ToolTip="Code block (Ctrl+Shift+C)" Click="Code_Click" Style="{StaticResource IconBtnStyle}" FontFamily="Consolas" FontSize="10" Width="32"/>
+                        <Button Content="H1" ToolTip="Heading (Ctrl+Alt+1)" AutomationProperties.Name="Heading 1" Click="Heading1_Click" Style="{StaticResource IconBtnStyle}" FontFamily="Segoe UI" FontWeight="Bold" Width="28"/>
+                        <Button Content="H2" ToolTip="Subheading (Ctrl+Alt+2)" AutomationProperties.Name="Heading 2" Click="Heading2_Click" Style="{StaticResource IconBtnStyle}" FontFamily="Segoe UI" FontWeight="Bold" Width="28"/>
+                        <Button Content="&#xE8FD;" ToolTip="Bullet list (Ctrl+Shift+8)" AutomationProperties.Name="Bullet list" Click="BulletList_Click" Style="{StaticResource IconBtnStyle}" Width="26"/>
+                        <Button Content="&#xE8EF;" ToolTip="Numbered list (Ctrl+Shift+7)" AutomationProperties.Name="Numbered list" Click="NumberList_Click" Style="{StaticResource IconBtnStyle}" Width="26"/>
+                        <Button Content="&#xE73A;" ToolTip="To-do (Ctrl+Shift+9)" AutomationProperties.Name="To-do item" Click="Todo_Click" Style="{StaticResource IconBtnStyle}" Width="26"/>
+                        <Button Content="&#xE90A;" ToolTip="Quote (Ctrl+Shift+Q)" AutomationProperties.Name="Quote block" Click="Quote_Click" Style="{StaticResource IconBtnStyle}" Width="26"/>
+                        <Button Content="&lt;/&gt;" ToolTip="Code block (Ctrl+Shift+C)" AutomationProperties.Name="Code block" Click="Code_Click" Style="{StaticResource IconBtnStyle}" FontFamily="Consolas" FontSize="10" Width="32"/>
                     </WrapPanel>
                 </Border>
 
@@ -126,12 +126,12 @@
                 </Border>
 
                 <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
-                    <Button x:Name="PopOutBtn" Content="&#xE8A7;" ToolTip="Open this note in a separate window" Click="PopOut_Click" Style="{StaticResource IconBtnStyle}" Margin="4,0"/>
-                    <Button Content="&#xE8AC;" ToolTip="Rename" Click="Rename_Click" Style="{StaticResource IconBtnStyle}" Margin="4,0"/>
-                    <Button x:Name="SaveBtn" Content="&#xE74E;" ToolTip="Save and sync to Notion (Ctrl+S)" Click="Save_Click" Style="{StaticResource IconBtnStyle}" Margin="4,0"/>
-                    <Button Content="&#xE8C8;" ToolTip="Copy" Click="Copy_Click" Style="{StaticResource IconBtnStyle}" Margin="4,0"/>
-                    <Button Content="&#xE723;" ToolTip="Attach any file" Click="AttachFile_Click" Style="{StaticResource IconBtnStyle}" Margin="4,0"/>
-                    <Button Content="&#xE74D;" ToolTip="Delete this note" Click="Delete_Click" Style="{StaticResource IconBtnStyle}" Margin="4,0"/>
+                    <Button x:Name="PopOutBtn" Content="&#xE8A7;" ToolTip="Open in a separate window" AutomationProperties.Name="Open note in separate window" Click="PopOut_Click" Style="{StaticResource IconBtnStyle}" Margin="4,0"/>
+                    <Button Content="&#xE8AC;" ToolTip="Rename note" AutomationProperties.Name="Rename note" Click="Rename_Click" Style="{StaticResource IconBtnStyle}" Margin="4,0"/>
+                    <Button x:Name="SaveBtn" Content="&#xE74E;" ToolTip="Save and sync to Notion (Ctrl+S)" AutomationProperties.Name="Save note" Click="Save_Click" Style="{StaticResource IconBtnStyle}" Margin="4,0"/>
+                    <Button Content="&#xE8C8;" ToolTip="Copy note text" AutomationProperties.Name="Copy note text" Click="Copy_Click" Style="{StaticResource IconBtnStyle}" Margin="4,0"/>
+                    <Button Content="&#xE723;" ToolTip="Attach file" AutomationProperties.Name="Attach file" Click="AttachFile_Click" Style="{StaticResource IconBtnStyle}" Margin="4,0"/>
+                    <Button Content="&#xE74D;" ToolTip="Delete note" AutomationProperties.Name="Delete note" Click="Delete_Click" Style="{StaticResource IconBtnStyle}" Margin="4,0"/>
                 </StackPanel>
             </Grid>
         </Grid>

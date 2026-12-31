@@ -16,7 +16,7 @@ internal sealed class HoverAiShortcutsWindow : Window, IDisposable
     private readonly Grid _layout = new() { Width = 336, Height = 416 };
     private readonly WidgetShortcutsView _shortcuts = new() { QuickAiOnly = true, Focusable = false };
     private readonly DockPanel _header = new() { Background = Brushes.Transparent, Margin = new Thickness(0,0,0,8) };
-    private readonly TextBlock _title = new() { Text = "Phím tắt", FontWeight = FontWeights.SemiBold, FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
+    private readonly TextBlock _title = new() { Text = "Shortcuts", FontWeight = FontWeights.SemiBold, FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
     private readonly DispatcherTimer _holdWatch = new() { Interval = TimeSpan.FromMilliseconds(16) };
     private bool _disposing, _ready, _editing;
     internal Button SettingsButton { get; }
@@ -51,7 +51,9 @@ internal sealed class HoverAiShortcutsWindow : Window, IDisposable
         SettingsButton = new Button { Content = "\uE713", FontFamily = new FontFamily("Segoe MDL2 Assets"), Width = 22, Height = 22,
             HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top,
             Background = Brushes.Transparent, BorderThickness = new Thickness(0), Focusable = false,
+            ToolTip = "Shortcuts appearance",
             Style = (Style)Application.Current.FindResource("SecondaryBtnStyle") };
+        System.Windows.Automation.AutomationProperties.SetName(SettingsButton, "Shortcuts appearance");
         SettingsButton.Click += (_, _) => SettingsRequested?.Invoke(); root.Children.Add(SettingsButton); Content = root;
         WindowInterop.HideFromAltTab(this);
         SourceInitialized += (_, _) => WindowInterop.SetNoActivate(this, true);

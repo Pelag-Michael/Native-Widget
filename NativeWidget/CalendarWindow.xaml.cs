@@ -299,6 +299,7 @@ public partial class CalendarWindow : Window
                 FontWeight = FontWeights.Medium,
                 Margin = new Thickness(0, 0, 0, 2),
             };
+            System.Windows.Documents.Typography.SetNumeralAlignment(time, FontNumeralAlignment.Tabular);
             var title = new TextBlock
             {
                 Text = ev.Title,
@@ -352,6 +353,7 @@ public partial class CalendarWindow : Window
                 ToolTip = "Assign project", Style = (Style)FindResource("IconBtnStyle"), Opacity = 0,
                 Foreground = ItemProjectTagsService.Get("event", eventId) != null ? (Brush)FindResource("AccentBrush") : (Brush)FindResource("MutedBrush"),
             };
+            System.Windows.Automation.AutomationProperties.SetName(projectBtn, "Assign project");
             projectBtn.Click += (_, _) =>
             {
                 var picked = ProjectPickerDialog.Show(this, ItemProjectTagsService.Get("event", eventId));
@@ -367,6 +369,7 @@ public partial class CalendarWindow : Window
                 ToolTip = "Labels", Style = (Style)FindResource("IconBtnStyle"), Opacity = 0,
                 Foreground = labels.Count > 0 ? (Brush)FindResource("AccentBrush") : (Brush)FindResource("MutedBrush"),
             };
+            System.Windows.Automation.AutomationProperties.SetName(labelBtn, "Assign labels");
             labelBtn.Click += (_, _) =>
             {
                 var picked = LabelPickerDialog.Show(this, labels);
@@ -388,6 +391,8 @@ public partial class CalendarWindow : Window
                 Opacity = 0,
             };
             var eventTitle = ev.Title;
+            delBtn.ToolTip = "Delete event";
+            System.Windows.Automation.AutomationProperties.SetName(delBtn, "Delete event");
             delBtn.Click += async (_, _) =>
             {
                 if (MessageBox.Show($"Delete event \"{eventTitle}\"?", "Confirm delete", MessageBoxButton.YesNo) != MessageBoxResult.Yes)

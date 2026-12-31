@@ -37,28 +37,40 @@
                 <Grid>
                     <local:RadialPanel Margin="8">
                         <Button x:Name="BtnSearch" Content="&#xE721;" Click="OpenSearch_Click" Style="{StaticResource TabIconStyle}" Width="38" Height="38"
+                                AutomationProperties.Name="Workspace search"
                                 MouseEnter="LauncherAction_MouseEnter" MouseLeave="LauncherAction_MouseLeave"/>
                         <Button x:Name="BtnProjects" Content="&#xE8A5;" Click="ToggleWidget_Click" Tag="Projects" Style="{StaticResource TabIconStyle}" Width="38" Height="38"
+                                AutomationProperties.Name="Projects"
                                 MouseEnter="LauncherAction_MouseEnter" MouseLeave="LauncherAction_MouseLeave"/>
                         <Button x:Name="BtnCalendar" Content="&#xE787;" Click="ToggleWidget_Click" MouseRightButtonUp="QuickAddCalendar_Click" Tag="Calendar" Style="{StaticResource TabIconStyle}" Width="38" Height="38"
+                                AutomationProperties.Name="Calendar"
                                 MouseEnter="LauncherAction_MouseEnter" MouseLeave="LauncherAction_MouseLeave"/>
                         <Button x:Name="BtnTasks" Content="&#xE73A;" Click="ToggleWidget_Click" MouseRightButtonUp="QuickAddTask_Click" Tag="Tasks" Style="{StaticResource TabIconStyle}" Width="38" Height="38"
+                                AutomationProperties.Name="Tasks"
                                 MouseEnter="LauncherAction_MouseEnter" MouseLeave="LauncherAction_MouseLeave"/>
                         <Button x:Name="BtnNotes" Content="&#xE70F;" Click="ToggleWidget_Click" MouseRightButtonUp="QuickAddNote_Click" Tag="Notes" Style="{StaticResource TabIconStyle}" Width="38" Height="38"
+                                AutomationProperties.Name="Notes"
                                 MouseEnter="LauncherAction_MouseEnter" MouseLeave="LauncherAction_MouseLeave"/>
                         <Button x:Name="BtnTimers" Content="&#xE916;" Click="ToggleWidget_Click" Tag="Timers" Style="{StaticResource TabIconStyle}" Width="38" Height="38"
+                                AutomationProperties.Name="Timers"
                                 MouseEnter="LauncherAction_MouseEnter" MouseLeave="LauncherAction_MouseLeave"/>
                         <Button x:Name="BtnFocus" Content="&#xE121;" Click="ToggleWidget_Click" Tag="Focus" Style="{StaticResource TabIconStyle}" Width="38" Height="38"
+                                AutomationProperties.Name="Focus and time targets"
                                 MouseEnter="LauncherAction_MouseEnter" MouseLeave="LauncherAction_MouseLeave"/>
                         <Button x:Name="BtnTranslate" Content="&#xE774;" Click="ToggleWidget_Click" Tag="Translate" Style="{StaticResource TabIconStyle}" Width="38" Height="38"
+                                AutomationProperties.Name="Translate"
                                 MouseEnter="LauncherAction_MouseEnter" MouseLeave="LauncherAction_MouseLeave"/>
                         <Button x:Name="BtnLabels" Content="&#xE8EC;" Click="ToggleWidget_Click" Tag="Labels" Style="{StaticResource TabIconStyle}" Width="38" Height="38"
+                                AutomationProperties.Name="Labels"
                                 MouseEnter="LauncherAction_MouseEnter" MouseLeave="LauncherAction_MouseLeave"/>
                         <Button x:Name="BtnSettings" Content="&#xE713;" Click="ToggleWidget_Click" Tag="Settings" Style="{StaticResource TabIconStyle}" Width="38" Height="38"
+                                AutomationProperties.Name="Settings"
                                 MouseEnter="LauncherAction_MouseEnter" MouseLeave="LauncherAction_MouseLeave"/>
                         <Button x:Name="BtnRoutine" Content="&#xE8F1;" Click="Routine_Click" Style="{StaticResource TabIconStyle}" Width="38" Height="38"
+                                AutomationProperties.Name="Daily routine"
                                 MouseEnter="LauncherAction_MouseEnter" MouseLeave="LauncherAction_MouseLeave"/>
                         <Button x:Name="BtnWindowTools" Content="&#xE7C4;" Click="WindowTools_Click" Style="{StaticResource TabIconStyle}" Width="38" Height="38"
+                                AutomationProperties.Name="Window tools"
                                 MouseEnter="WindowToolsButton_MouseEnter" MouseLeave="WindowToolsButton_MouseLeave"/>
                     </local:RadialPanel>
                     <!-- Continuity hub: same 52px dock look, replaces RootBorder while open. -->
@@ -103,7 +115,7 @@
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                         <TextBlock Text="WINDOWS" Foreground="#7FA8FF" FontSize="10.5" FontWeight="Bold" VerticalAlignment="Center"/>
                         <TextBlock x:Name="GlobalWindowCount" Grid.Column="1" Foreground="{StaticResource MutedBrush}"
-                                   FontSize="9.5" VerticalAlignment="Center"/>
+                                   FontSize="9.5" Typography.NumeralAlignment="Tabular" VerticalAlignment="Center"/>
                     </Grid>
 
                     <Border Background="{StaticResource ChipBg}" CornerRadius="11" Padding="5">
@@ -113,25 +125,29 @@
                                 <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <Button x:Name="GlobalPinBtn" Content="&#xE718;" FontFamily="Segoe MDL2 Assets"
-                                    ToolTip="Pin / unpin all open widgets" Click="GlobalPin_Click"
+                                    ToolTip="Pin or unpin all open widgets" AutomationProperties.Name="Pin all widgets"
+                                    Click="GlobalPin_Click"
                                     Style="{StaticResource IconBtnStyle}" Width="34" Height="34"/>
                             <Button x:Name="GlobalGhostBtn" Grid.Column="1" Content="&#xE890;" FontFamily="Segoe MDL2 Assets"
-                                    ToolTip="Ghost / unghost all (Ctrl+Alt+G unghosts)" Click="GlobalGhost_Click"
+                                    ToolTip="Toggle click-through on all (Ctrl+Alt+G restores)" AutomationProperties.Name="Toggle click-through for all widgets"
+                                    Click="GlobalGhost_Click"
                                     Style="{StaticResource IconBtnStyle}" Width="34" Height="34"/>
-                            <Button x:Name="GlobalShelfBtn" Grid.Column="2" Content="S" FontFamily="Segoe UI"
-                                    FontWeight="Bold" FontSize="13"
-                                    ToolTip="Shelf all: unpin + non-interactive + one taskbar icon (click icon to restore)"
+                            <Button x:Name="GlobalShelfBtn" Grid.Column="2" Content="&#xE90E;" FontFamily="Segoe MDL2 Assets"
+                                    FontSize="13.5"
+                                    ToolTip="Shelf all widgets to taskbar (click taskbar icon to restore)"
+                                    AutomationProperties.Name="Shelf all widgets to taskbar"
                                     Click="GlobalShelf_Click"
                                     Style="{StaticResource IconBtnStyle}" Width="34" Height="34" Foreground="#A8B4FF"/>
                             <Button x:Name="GlobalCloseBtn" Grid.Column="3" Content="&#xE711;" FontFamily="Segoe MDL2 Assets"
-                                    ToolTip="Close all open widgets" Click="GlobalCloseAll_Click"
+                                    ToolTip="Hide all open widgets" AutomationProperties.Name="Hide all open widgets"
+                                    Click="GlobalCloseAll_Click"
                                     Style="{StaticResource IconBtnStyle}" Width="34" Height="34" Foreground="#D46B68"/>
                         </Grid>
                     </Border>
 
                     <Button x:Name="GlobalEndTaskBtn" Click="GlobalEndTask_Click" Margin="0,8,0,0"
                             Style="{StaticResource SecondaryBtnStyle}" Foreground="#F08B87" Padding="8,7"
-                            ToolTip="Save and exit NativeWidget completely">
+                            ToolTip="Save open widgets and exit Native Widget" AutomationProperties.Name="End task">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                             <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" Margin="0,0,7,0" VerticalAlignment="Center"/>
                             <TextBlock Text="End task" VerticalAlignment="Center"/>
@@ -143,9 +159,10 @@
                         <TextBlock Text="&#xE706;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource MutedBrush}"
                                    FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
                         <Slider x:Name="GlobalOpacitySlider" Grid.Column="1" Minimum="0.2" Maximum="1" Value="1"
-                                SmallChange="0.05" LargeChange="0.1" ValueChanged="GlobalOpacitySlider_ValueChanged"/>
+                                SmallChange="0.05" LargeChange="0.1" AutomationProperties.Name="Global widget opacity"
+                                ValueChanged="GlobalOpacitySlider_ValueChanged"/>
                         <TextBlock x:Name="GlobalOpacityLabel" Grid.Column="2" Text="100%" Foreground="{StaticResource MutedBrush}"
-                                   FontSize="9.5" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                   FontSize="9.5" Typography.NumeralAlignment="Tabular" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                     </Grid>
                 </StackPanel>
             </Border>

@@ -144,7 +144,7 @@ internal static class HoverModeChecks
             finally { if (clipboardBackup != null) Clipboard.SetDataObject(clipboardBackup, true); else Clipboard.Clear(); }
             Require(Window.GetWindow(input) == panel.InputWindowForTests && Window.GetWindow(input) != panel,
                 "Follow-up editor must live in its own floating window.");
-            FindButton((FrameworkElement)panel.Content, "+").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            ((Button)panel.FindName("FollowUpButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Require(panel.InputWindowForTests?.IsVisible == true, "Plus opens the separate input panel.");
             input.Text = "Explain briefly";
             var submissions = 0;
@@ -266,7 +266,7 @@ internal static class HoverModeChecks
             ((Slider)panel.FindName("ShortcutsOpacitySlider")).Value = .4;
             ((Slider)panel.FindName("ShortcutsFontSlider")).Value = 12;
             Require(Math.Abs(shortcutsPanel.Opacity - .4) < .01 && Math.Abs(panel.Opacity - .65) < .01, "Shortcut panel opacity is independent");
-            FindButton(appearance, "Nền phím tắt").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            FindButton(appearance, "Shortcuts panel").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var helpColorWheel = (ColorWheel)panel.FindName("Wheel"); helpColorWheel.SetColor(Colors.Blue); helpColorWheel.Brightness = 1;
             Require(((SolidColorBrush)((Border)((Grid)shortcutsPanel.Content).Children[0]).Background).Color == Colors.Blue
                 && ((SolidColorBrush)((Border)panel.Content).Background).Color != Colors.Blue, "Shortcut color changes do not alter the main bar");
